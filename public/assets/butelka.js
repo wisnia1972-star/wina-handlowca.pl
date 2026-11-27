@@ -2,6 +2,8 @@ const stage = document.querySelector('.bottle-stage');
 const bottle = stage.querySelector('#bottle');
 const reflection = stage.querySelector('#reflection');
 const hint = stage.querySelector('#hint');
+const trigger = stage.querySelector('#bottle-trigger');
+const exhibit = stage.querySelector('.bottle-exhibit');
 const card = stage.querySelector('#reward');
 const heading = stage.querySelector('#bottle-heading');
 const reasons = Array.from(card.querySelectorAll('.bottle-reason'));
@@ -10,6 +12,7 @@ const precisePointer = matchMedia('(hover: hover) and (pointer: fine)');
 let clicks = 0;
 let current = 0;
 let revealTimer;
+let openControl = bottle;
 
 function showReason(index) {
   reasons[current].hidden = true;
@@ -46,22 +49,22 @@ stage.addEventListener('pointerleave', () => pose(0, 0));
 function closeBottle() {
   clearTimeout(revealTimer);
   clicks = 0;
-  bottle.focus({preventScroll: true});
   card.hidden = true;
   stage.classList.remove('revealed');
+  exhibit.inert = false;
+  openControl.focus({preventScroll: true});
   bottle.classList.remove('open', 'started');
   bottle.style.removeProperty('--lift');
   bottle.setAttribute('aria-label', 'Odkorkuj butelkę');
   bottle.setAttribute('aria-expanded', 'false');
+  trigger.setAttribute('aria-expanded', 'false');
   hint.textContent = 'Kliknij butelkę, aby odkorkować (0/3)';
   showReason(0);
 }
 
-bottle.addEventListener('click', () => {
-  if (clicks === 3) {
-    closeBottle();
-    return;
-  }
+function uncork(event) {
+  if (clicks === 3) return;
+  openControl = event.currentTarget;
   clicks++;
   bottle.classList.add('started');
   bottle.style.setProperty('--lift', `${-4 * clicks}px`);
@@ -74,9 +77,14 @@ bottle.addEventListener('click', () => {
     card.hidden = false;
     stage.classList.add('revealed');
     bottle.setAttribute('aria-expanded', 'true');
+    trigger.setAttribute('aria-expanded', 'true');
     heading.focus({preventScroll: true});
+    exhibit.inert = true;
     heading.scrollIntoView({block: 'nearest'});
   }, reducedMotion.matches ? 0 : 350);
-});
+}
+
+bottle.addEventListener('click', uncork);
+trigger.addEventListener('click', uncork);
 
 stage.querySelector('#close').addEventListener('click', closeBottle);

@@ -1,7 +1,7 @@
 const wheel = document.getElementById('wheel');
 const ctx = wheel.getContext('2d');
 const entries = ['Marketing','IT / Produkt','Zarząd','Klient','Pogoda','Pech','Budżet','Handlowiec'];
-const colors = ['#e5cfaf','#c9a18d','#e5d7b8','#9d626b','#f0dfbf','#b89677','#d8c9a1','#702c40'];
+const colors = ['#ded2ff','#9d83eb','#f1e9ff','#52377f','#baa6fd','#a88ce6','#d8b9f8','#f86ab4'];
 const part = Math.PI*2/entries.length;
 const tau = 2*Math.PI;
 let angle=0, spinning=false, down=null;
@@ -14,17 +14,17 @@ function paint() {
   entries.forEach((label,i)=>{
     const start=-Math.PI/2-part/2+i*part;
     ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,301,start,start+part);ctx.closePath();
-    ctx.fillStyle=colors[i];ctx.fill();ctx.strokeStyle='#fbf1db';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle=colors[i];ctx.fill();ctx.strokeStyle='#131022';ctx.lineWidth=2;ctx.stroke();
     ctx.save();ctx.rotate(start+part/2);
-    ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 30px Biuro, sans-serif';ctx.fillStyle=i===7||i===3?'#fff7e7':'#39291e';
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 30px Biuro, sans-serif';ctx.fillStyle=i===3?'#f7f1ff':'#181029';
     ctx.translate(199,0);
     const bearing=((start+part/2+angle)%tau+tau)%tau;
     if (bearing>Math.PI/2 && bearing<Math.PI*1.5) ctx.rotate(Math.PI);
     ctx.fillText(label,0,0);ctx.restore();
   });
-  ctx.beginPath();ctx.arc(0,0,305,0,tau);ctx.strokeStyle='#714937';ctx.lineWidth=5;ctx.stroke();
-  ctx.beginPath();ctx.arc(0,0,24,0,tau);ctx.fillStyle='#7e5c39';ctx.fill();
-  ctx.beginPath();ctx.arc(0,0,13,0,tau);ctx.fillStyle='#efe0bf';ctx.fill();ctx.restore();
+  ctx.beginPath();ctx.arc(0,0,305,0,tau);ctx.strokeStyle='#ded2ff';ctx.lineWidth=5;ctx.stroke();
+  ctx.beginPath();ctx.arc(0,0,24,0,tau);ctx.fillStyle='#52377f';ctx.fill();
+  ctx.beginPath();ctx.arc(0,0,13,0,tau);ctx.fillStyle='#f86ab4';ctx.fill();ctx.restore();
 }
 export function startWheel(verdicts) {
   let last=-1;

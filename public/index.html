@@ -14,7 +14,7 @@
 <meta property="og:image:alt" content="Wina Handlowca — satyryczna karta win ze świata sprzedaży">
 <meta property="og:locale" content="pl_PL">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f8f4e9">
+<meta name="theme-color" content="#131022">
 <link rel="icon" href="/assets/sygnet.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/butelka.css">
@@ -55,7 +55,7 @@
 <g fill="#eff0fc" text-anchor="middle" font-family="system-ui,sans-serif"><text x="130" y="308" font-size="6.6" letter-spacing="1.6">WINA HANDLOWCA</text><g transform="translate(130 324)" fill="none" stroke="#daeaff" stroke-width=".65"><path d="M-5 0l5-6 5 6-5 6Zm-14 0h8m12 0h8"/></g><use href="#name" fill="#d8d4ff" opacity=".55" filter="url(#halo)"/><use href="#name" fill="#726785" stroke="#9388af" transform="translate(1.15 1.6)" stroke-width=".9"/><use href="#name" fill="url(#ice)" stroke="#f0f6ff" stroke-width=".55"/><text x="130" y="420" font-size="7.6" letter-spacing="1.3">PINOT NOIR · Bieżący</text><text x="130" y="434" font-size="5.4" letter-spacing=".6">CZERWONE WYTRAWNE · 750 ML</text></g></svg>
       </button>
     </div>
-    <p class="bottle-hint" id="hint" role="status">Kliknij butelkę, aby odkorkować (0/3)</p>
+    <button class="bottle-hint" id="bottle-trigger" type="button" aria-controls="reward" aria-expanded="false"><span id="hint" role="status">Kliknij butelkę, aby odkorkować (0/3)</span></button>
   </div>
   <section id="reward" aria-labelledby="bottle-heading" hidden>
     <h2 id="bottle-heading" tabindex="-1">No i czyja to wina?</h2>
@@ -122,10 +122,9 @@
 </article>
     </div>
     <div class="bottle-carousel-nav">
-      <button type="button" id="previous" aria-label="Poprzedni powód">←</button>
-      <button type="button" id="next" aria-label="Następny powód">→</button>
+      <button type="button" id="previous" aria-label="Poprzedni powód"></button>
+      <button type="button" id="next" aria-label="Następny powód"></button>
     </div>
-    <p class="bottle-teaser">Już wkrótce otwieramy pełną piwniczkę.</p>
     <div class="bottle-actions">
       <a href="#piwniczka">Wejdź do Piwniczki</a>
       <button type="button" id="close">Zamknij butelkę</button>

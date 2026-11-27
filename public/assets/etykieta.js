@@ -10,10 +10,10 @@ const wineFields = [
   ['wine-strength', '14,5% czystego stresu', 42]
 ].map(([id, sample, limit]) => ({input: document.getElementById(id), sample, limit}));
 
-const paper = '#fbf4e3';
-const ink = '#552537';
-const copper = '#9a7256';
-const serif = 'Karta, Georgia, serif';
+const paper = '#1d1732';
+const ink = '#f7f1ff';
+const copper = '#f86ab4';
+const serif = 'Inter, Biuro, sans-serif';
 const sans = 'Biuro, Arial, sans-serif';
 const labelSize = 1080;
 
@@ -47,7 +47,7 @@ function grapeSeal(ctx) {
   ctx.lineWidth = 2.6;
   ctx.stroke(new Path2D('M-6 -12 Q-6 -29 9 -46 Q13 -54 8 -56 M-3 -24 Q-16 -38 -29 -35 Q-40 -31 -34 -24 Q-30 -20 -26 -24'));
   const leaf = new Path2D('M0 -25 Q12 -49 34 -46 L29 -37 L36 -38 L28 -30 L32 -30 Q19 -20 0 -25 Z');
-  ctx.fillStyle = '#f0e5ce';
+  ctx.fillStyle = '#352452';
   ctx.fill(leaf);
   ctx.stroke(leaf);
   ctx.lineWidth = 1.1;
@@ -77,7 +77,7 @@ function drawStationery() {
     seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
     return seed / 4294967296;
   }
-  ctx.fillStyle = 'rgba(111,78,53,.065)';
+  ctx.fillStyle = 'rgba(222,210,255,.07)';
   for (let dot = 0; dot < 6000; dot++) {
     ctx.fillRect(nextFraction() * labelSize, nextFraction() * labelSize, 1.2, 1);
   }
