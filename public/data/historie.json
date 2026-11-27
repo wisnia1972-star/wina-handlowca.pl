@@ -1,0 +1,181 @@
+{
+  "categories": [
+    {
+      "id": "pinot",
+      "name": "Pinot Bieżący",
+      "note": "W nosie kawa, która zdążyła wystygnąć między „masz minutkę?” a „już kończymy”. Najlepszy na pierwszy wolny kwadrans."
+    },
+    {
+      "id": "cabernet",
+      "name": "Cabernet Forecast",
+      "note": "Pełne ciało, miękkie założenia. W pierwszym łyku niemal pewny podpis, w ostatnim wyraźnie czuć przyszły kwartał."
+    },
+    {
+      "id": "riesling",
+      "name": "Riesling Rabatowy",
+      "note": "Lekko wytrawny. Z każdym ustępstwem słodszy dla kupującego. Na dnie kieliszka śladowe ilości marży."
+    },
+    {
+      "id": "merlot",
+      "name": "Merlot Wdrożeniowy",
+      "note": "Otwiera się nutą „mamy to w standardzie”. Po chwili dochodzą integracje, migracja i trzy wieczory z dokumentacją."
+    },
+    {
+      "id": "prosecco",
+      "name": "Prosecco Podpisane",
+      "note": "Korek strzela, kiedy wraca podpisana umowa. Bąbelki utrzymują się do pierwszego telefonu w sprawie terminu startu."
+    }
+  ],
+  "stories": [
+    {
+      "id": "pinot-ostateczna-oferta",
+      "category": "pinot",
+      "title": "Wysłałem ostateczną wersję.",
+      "body": "Klient odpisał, że podoba mu się cena. Otworzyłem załącznik. Mnie też bardziej podobała się zeszłoroczna."
+    },
+    {
+      "id": "pinot-pelna-sala",
+      "category": "pinot",
+      "title": "Zebrałem komplet na prezentację.",
+      "body": "Dwanaście osób na spotkaniu. Kiedy zapytałem, kto pracuje na tym systemie, ktoś poszedł po człowieka z magazynu."
+    },
+    {
+      "id": "pinot-kwadrans",
+      "category": "pinot",
+      "title": "Miałem piętnaście minut.",
+      "body": "Przez dziesięć ustalaliśmy, czy widać mój ekran. Przez pięć umawialiśmy kolejny termin. W protokole zapisałem: prezentacja w toku."
+    },
+    {
+      "id": "cabernet-ktory-wrzesien",
+      "category": "cabernet",
+      "title": "Wpisałem wrzesień.",
+      "body": "Klient napisał: „Wracamy do rozmów we wrześniu”. W CRM wpisałem wrzesień. Rok dopowiedziałem sam."
+    },
+    {
+      "id": "cabernet-dziewiecdziesiat",
+      "category": "cabernet",
+      "title": "Podniosłem szansę do dziewięćdziesięciu procent.",
+      "body": "Szef zapytał, co się zmieniło od wczoraj. Pokazałem mu kalendarz. Do końca miesiąca został jeden dzień mniej."
+    },
+    {
+      "id": "cabernet-dwie-szanse",
+      "category": "cabernet",
+      "title": "Podwoiłem wartość lejka.",
+      "body": "Klient poprosił o wycenę na zakup i na abonament. Wpisałem dwie szanse. Na szczęście przed posiedzeniem zarządu przypomniałem sobie, że klient jest jeden."
+    },
+    {
+      "id": "riesling-rabat-za-wolumen",
+      "category": "riesling",
+      "title": "Wynegocjowałem rabat za wolumen.",
+      "body": "Policzyłem cenę dla stu stanowisk. Klient zamówił pięć. Pozostałe dziewięćdziesiąt pięć na razie wyraża zainteresowanie."
+    },
+    {
+      "id": "riesling-okragla-kwota",
+      "category": "riesling",
+      "title": "Zaokrągliłem końcówkę.",
+      "body": "Klient chciał równą kwotę. Zszedłem do dziewięćdziesięciu tysięcy. Powiedział, że miał na myśli z VAT."
+    },
+    {
+      "id": "riesling-darmowa-dostawa",
+      "category": "riesling",
+      "title": "Obroniłem cenę do ostatniej złotówki.",
+      "body": "Dorzuciłem tylko dwa dni konsultanta w terenie. Kiedy policzyłem hotel i dojazd, zatęskniłem za rabatem."
+    },
+    {
+      "id": "merlot-jeden-przycisk",
+      "category": "merlot",
+      "title": "Obiecałem jeden przycisk.",
+      "body": "Kliknięcie miało wysyłać komplet dokumentów do księgowości. Przycisk był gotowy we wtorek. Od środy ustalamy, co znaczy „komplet”."
+    },
+    {
+      "id": "merlot-czyste-dane",
+      "category": "merlot",
+      "title": "Uwierzyłem, że dane są gotowe.",
+      "body": "Dostałem arkusz z kolumną „nie używać”. Zapytałem, czy mogę ją usunąć. Okazało się, że na niej działa cała premia kwartalna."
+    },
+    {
+      "id": "merlot-testy",
+      "category": "merlot",
+      "title": "Zaprosiłem klienta na testy odbiorowe.",
+      "body": "Poprosiłem o przykład nietypowego zamówienia. Przysłali wtorkowe. Okazało się, że typowe robimy tylko na prezentacjach."
+    },
+    {
+      "id": "prosecco-pierwsza-referencja",
+      "category": "prosecco",
+      "title": "Poprosiłem o referencje.",
+      "body": "Klient zgodził się jeszcze tego samego dnia. Projekt miał ruszyć za dwa miesiące. Na razie mógł potwierdzić, że mail z umową dotarł."
+    },
+    {
+      "id": "prosecco-jedno-swietowanie",
+      "category": "prosecco",
+      "title": "Zdążyłem się pochwalić podpisem.",
+      "body": "Napisałem na firmowym czacie: „Mamy to!”. Pod spodem dostałem siedem gratulacji i jedno pytanie: „Kto w poniedziałek jedzie do Suwałk?”."
+    },
+    {
+      "id": "prosecco-drugi-oddzial",
+      "category": "prosecco",
+      "title": "Sprzedałem projekt do drugiego oddziału.",
+      "body": "„Zrobimy dokładnie jak w pierwszym” wpisałem do protokołu. Na spotkanie przyszli ludzie z obu oddziałów. Po raz pierwszy usłyszeli, że pracują tak samo."
+    },
+    {
+      "id": "oryginal-01",
+      "category": "pinot",
+      "title": "Miałem zapytać, kto podpisuje.",
+      "body": "Trzy prezentacje dla kierownika. Na czwartej poznałem panią prezes. Ona też pierwszy raz słyszała o projekcie."
+    },
+    {
+      "id": "oryginal-02",
+      "category": "riesling",
+      "title": "Rabat dałem z rozpędu.",
+      "body": "Klient zapytał o termin płatności. Zanim zdążył dokończyć, zszedłem z ceny o pięć procent."
+    },
+    {
+      "id": "oryginal-03",
+      "category": "cabernet",
+      "title": "„Tak” wziąłem za zamówienie.",
+      "body": "Klient powiedział: „Tak, proszę wysłać ofertę”. Do prognozy wpisałem pierwsze słowo."
+    },
+    {
+      "id": "oryginal-04",
+      "category": "cabernet",
+      "title": "Budżet wyszedł przy kawie.",
+      "body": "Ja wyceniałem wdrożenie na pół miliona. Klient miał pięćdziesiąt tysięcy. Kawa była już po trzecim spotkaniu."
+    },
+    {
+      "id": "oryginal-05",
+      "category": "pinot",
+      "title": "Pokazałem wszystkie funkcje.",
+      "body": "Klient chciał wiedzieć, gdzie giną mu palety. Po godzinie wiedział, jak zmienić kolor wykresu."
+    },
+    {
+      "id": "oryginal-06",
+      "category": "merlot",
+      "title": "Obiecałem poniedziałek.",
+      "body": "Dopiero potem zapytałem konsultanta, czy ma wolny termin. Miał. W listopadzie."
+    },
+    {
+      "id": "oryginal-07",
+      "category": "pinot",
+      "title": "Ustaliliśmy, że będziemy w kontakcie.",
+      "body": "Klient czekał na moją propozycję terminu. Ja czekałem na jego telefon. Oboje dotrzymaliśmy słowa."
+    },
+    {
+      "id": "oryginal-08",
+      "category": "merlot",
+      "title": "Jedno zdanie schowałem w załączniku.",
+      "body": "W ofercie była migracja danych. W załączniku — że klient zrobi ją sam. Czytaliśmy różne strony."
+    },
+    {
+      "id": "oryginal-09",
+      "category": "pinot",
+      "title": "Całą firmę znałem przez Tomka.",
+      "body": "Kiedy Tomek zmienił pracę, zostałem z numerem do Tomka. I świetną relacją w zupełnie innej firmie."
+    },
+    {
+      "id": "oryginal-10",
+      "category": "pinot",
+      "title": "Odnowienie miałem w głowie.",
+      "body": "Przypomnienie ustawiłem na dzień końca umowy. Klient wybrał dostawcę miesiąc wcześniej."
+    }
+  ]
+}

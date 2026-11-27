@@ -1,0 +1,82 @@
+{
+  "translations": [
+    {
+      "speaker": "Klient",
+      "phrase": "Muszę to jeszcze pokazać u nas.",
+      "meaning": "Na razie tylko ja wiem, że szukamy systemu."
+    },
+    {
+      "speaker": "Szef",
+      "phrase": "Ile z tego jest pewne?",
+      "meaning": "Za pięć minut pokażę tę liczbę zarządowi. Dobrze się zastanów, czy chcesz ją potem tłumaczyć."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "Budżet jest elastyczny.",
+      "meaning": "W dół mogę zejść bez niczyjej zgody."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "Podeślijcie coś do poczytania.",
+      "meaning": "Potrzebuję elegancko zakończyć spotkanie. Załącznik bardzo by mi pomógł."
+    },
+    {
+      "speaker": "Szef",
+      "phrase": "Nie chcę wchodzić w szczegóły.",
+      "meaning": "Zacznij od kwoty. Potem przejdziemy przez każdy szczegół."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "Mamy jeszcze jedną drobną uwagę do umowy.",
+      "meaning": "Prawnicy odesłali dokument. Drukarka zużyła cały czerwony toner."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "Decyzja zapadnie po urlopach.",
+      "meaning": "Najpierw musi wrócić osoba, która wie, kto teraz o tym decyduje."
+    },
+    {
+      "speaker": "Szef",
+      "phrase": "Zróbmy szybki przegląd lejka.",
+      "meaning": "Herbatę zaparz teraz. Jak zaczniemy, już nie odejdziesz od komputera."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "Porównujemy jeszcze dwie oferty.",
+      "meaning": "Jedna firma robi mniej, druga podaje cenę bez wdrożenia. Liczę, że pomożesz mi ułożyć z tego tabelkę."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "To u nas działa trochę inaczej.",
+      "meaning": "Za chwilę zobaczysz arkusz, którego autor jest na emeryturze."
+    },
+    {
+      "speaker": "Szef",
+      "phrase": "Nie naciskam, pytam z ciekawości.",
+      "meaning": "Czy od mojego telefonu sprzed dwudziestu minut klient zdążył już podpisać?"
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "Wrócimy do tematu po Nowym Roku.",
+      "meaning": "Jeśli sam się przypomnisz, będziemy wspólnie ustalać, o jaki temat chodziło."
+    }
+  ],
+  "excuses": [
+    "Po rozmowie z klientem przeniosłem przychód na okres, w którym klient również planuje zakup.",
+    "W porozumieniu z zakupami rozdzieliłem gotowość do negocjacji od gotowości do poniesienia wydatku. Pierwszy etap zakończył się pełnym sukcesem.",
+    "Utrzymałem wartość kontraktu mimo silnej presji rabatowej. Klient analizuje teraz jedyny pozostały warunek, czyli sam zakup.",
+    "Zweryfikowałem dostępność budżetu u osoby decyzyjnej. Była to pierwsza osoba w projekcie, która usłyszała o budżecie.",
+    "Dostosowałem harmonogram podpisu do rzeczywistej liczby osób wymaganych do zaakceptowania załącznika numer dwa.",
+    "Po stronie klienta zidentyfikowałem dodatkowy etap decyzyjny. Polega na znalezieniu poprzedniej osoby decyzyjnej.",
+    "Zakończyłem etap ofertowy zgodnie z planem. Klient zdecydował się przedłużyć etap, w którym oferta leży na biurku.",
+    "Uporządkowałem prognozę, usuwając z niej transakcje utrzymywane dotąd głównie siłą mojego charakteru.",
+    "Wypracowałem zgodność obu stron co do pilności projektu. Rozbieżności dotyczą już tylko roku uruchomienia."
+  ],
+  "verdicts": [
+    "Zaskoczenie. Wracaj do CRM-a.",
+    "Protokół sporządzono przed losowaniem.",
+    "Werdykt jednogłośny. Byłeś jedynym kandydatem na sali.",
+    "Tym razem naprawdę pachniało budżetem. Przeszło.",
+    "Możesz się odwołać. Odwołania przyjmuje dział sprzedaży."
+  ]
+}
