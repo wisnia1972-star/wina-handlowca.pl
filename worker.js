@@ -3,6 +3,12 @@ import {editorial} from './functions-lib/redakcja.js';
 import {storyPage} from './functions-lib/strony.js';
 import {json} from './functions-lib/http.js';
 
+const routes = new Map([
+  ['/api/historie', {GET:catalogue}],
+  ['/api/glosy', {GET:votes, POST:votes}],
+  ['/api/zgloszenie', {POST:submission}]
+]);
+
 export default {
   async fetch(request, env) {
     const {pathname} = new URL(request.url);
@@ -11,14 +17,14 @@ export default {
     try {
       if (pathname === '/redakcja' || pathname === '/redakcja/') return await editorial(context, true);
       if (pathname === '/redakcja/api' || pathname === '/api/redakcja') return await editorial(context, false);
-      if (pathname.startsWith('/api/') || story) {
+      const route = routes.get(pathname);
+      if (route || story) {
         if (!env.STORIES) return json({error:'Baza jest chwilowo niedostępna.'}, 503);
-        if (pathname === '/api/historie' && request.method === 'GET') return await catalogue(context);
-        if (pathname === '/api/glosy' && ['GET', 'POST'].includes(request.method)) return await votes(context);
-        if (pathname === '/api/zgloszenie' && request.method === 'POST') return await submission(context);
         if (story && request.method === 'GET') return await storyPage(context, story[1]);
-        return json({error:'Nieobsługiwana ścieżka lub metoda.'}, 404);
+        if (route && Object.hasOwn(route, request.method)) return await route[request.method](context);
+        return json({error:'Niedozwolona metoda.'}, 405, {Allow:route ? Object.keys(route).join(', ') : 'GET'});
       }
+      if (pathname.startsWith('/api/')) return json({error:'Nieobsługiwana ścieżka.'}, 404);
       return env.ASSETS.fetch(request);
     } catch (error) {
       console.error('Request failed', pathname, error.message);
