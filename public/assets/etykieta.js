@@ -13,9 +13,9 @@ const wineFields = [
 ].map(([id, sample, limit]) => ({input: document.getElementById(id), sample, limit}));
 
 const themes = {
-  reserva: {paper:'#1d1732', ink:'#f7f1ff', copper:'#f86ab4', leaf:'#352452'},
-  mlode: {paper:'#152d27', ink:'#f1ffdf', copper:'#b4e470', leaf:'#285c41'},
-  jubileusz: {paper:'#352423', ink:'#fff6e2', copper:'#f7bf64', leaf:'#66413b'}
+  reserva: {paper:'#1d1732', ink:'#f7f1ff', copper:'#f86ab4', leaf:'#352452', frames:[[35,2.7],[45,1],[57,1.3]]},
+  mlode: {paper:'#152d27', ink:'#f1ffdf', copper:'#b4e470', leaf:'#285c41', frames:[[42,3],[62,1]]},
+  jubileusz: {paper:'#352423', ink:'#fff6e2', copper:'#f7bf64', leaf:'#66413b', frames:[[28,1],[40,4],[54,2],[68,1]]}
 };
 const theme = document.getElementById('label-theme');
 const format = document.getElementById('label-format');
@@ -95,7 +95,7 @@ function drawStationery(palette) {
     ctx.fillRect(nextFraction() * labelSize, nextFraction() * labelSize, 1.2, 1);
   }
   ctx.strokeStyle = ink;
-  for (const [inset, line] of [[35, 2.7], [45, 1], [57, 1.3]]) {
+  for (const [inset, line] of palette.frames) {
     ctx.lineWidth = line;
     ctx.strokeRect(inset, inset, labelSize - inset * 2, labelSize - inset * 2);
   }
@@ -217,10 +217,18 @@ function startLabel() {
     drawFitted(ctx, notes, {y:699, height:120, width:800, startSize:35, family:serif, style:'italic'});
     drawFitted(ctx, strength, {y:837, height:65, width:775, startSize:32, family:sans});
     if (stamp.value) {
+      ctx.save();
+      ctx.translate(540, 303);
+      ctx.rotate(-.08);
       ctx.fillStyle = copper;
+      ctx.strokeStyle = copper;
+      ctx.lineWidth = 2;
       ctx.font = 'bold 24px ' + sans;
       ctx.textBaseline = 'middle';
-      ctx.fillText(stamp.value, 540, 303, 420);
+      const width = Math.min(420, ctx.measureText(stamp.value).width) + 32;
+      ctx.strokeRect(-width / 2, -18, width, 36);
+      ctx.fillText(stamp.value, 0, 0, 420);
+      ctx.restore();
     }
     ctx.restore();
     labelCanvas.setAttribute('aria-label', [name, year, notes, strength, stamp.value, 'winahandlowca.pl'].filter(Boolean).map(part => part.replace(/[.!?]+$/, '')).join('. '));
