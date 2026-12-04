@@ -1,4 +1,4 @@
-import catalogue from '../../public/data/historie.json' with {type:'json'};
+import catalogue from '../../data/historie.json' with {type:'json'};
 import {json, readPost} from '../../functions-lib/http.js';
 
 const validIds = new Set(catalogue.stories.map(story => story.id));

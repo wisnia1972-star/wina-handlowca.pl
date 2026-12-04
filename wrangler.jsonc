@@ -3,16 +3,35 @@
   "main": "worker.js",
   "compatibility_date": "2026-11-27",
   "previews": {
-    "kv_namespaces": [
+    "d1_databases": [
       {
-        "binding": "VOTES",
-        "id": "1eb3c45c43134b299298cab0b91d048a"
+        "binding": "STORIES",
+        "database_name": "wina-historie-testowe",
+        "database_id": "5bfac2a6-ef65-4462-95d9-c60bc971895d"
       }
     ]
   },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
-  }
+    "run_worker_first": [
+      "/api/*",
+      "/historia/*",
+      "/redakcja",
+      "/redakcja/*"
+    ]
+  },
+  "triggers": {
+    "crons": [
+      "17 3 * * *"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "STORIES",
+      "database_name": "wina-historie-produkcyjne",
+      "database_id": "2e2690d7-2252-423b-bab3-9079547f7f18"
+    }
+  ],
+  "keep_vars": true
 }

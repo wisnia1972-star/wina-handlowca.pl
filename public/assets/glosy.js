@@ -1,71 +1,87 @@
-import {preview} from './dane.js';
-let counts = null;
+const labels = {znam: 'Znam to', boli: 'Boli', zasluzyl: 'Zasłużył'};
 const prefix = 'wh-v1.';
 const busy = new Set();
-const mine = new Set();
+const mine = new Map();
 const messages = new Map();
-let volatileId = null, refreshTimer;
-const read = key => {try{return localStorage.getItem(prefix+key)}catch{return null}};
-const write = (key,value) => {try{localStorage.setItem(prefix+key,value)}catch{/* Cookie covers persistence when local storage is unavailable. */}};
+let counts = {};
+let volatileId;
+
+const read = key => { try { return localStorage.getItem(prefix + key); } catch { return null; } };
+const write = (key, value) => { try { localStorage.setItem(prefix + key, value); } catch { /* Keep the in-memory state. */ } };
 
 function update(host) {
   const story = host.dataset.reaction;
-  let button = host.querySelector('button');
-  if (!button) {
-    button = document.createElement('button');
-    button.type='button'; button.className='reaction';
-    button.addEventListener('click',()=>vote(story));
-    const label=document.createElement('span'),number=document.createElement('small');
-    button.append(label,number);
-    const msg=document.createElement('span');msg.className='vote-msg';msg.setAttribute('role','status');
-    host.append(button,msg);
+  if (!host.firstChild) {
+    const group = document.createElement('div');
+    group.className = 'reaction-group';
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', 'Reakcje na historię');
+    for (const [kind, label] of Object.entries(labels)) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'reaction';
+      button.dataset.kind = kind;
+      button.append(document.createTextNode(label + ' '), document.createElement('small'));
+      button.addEventListener('click', () => vote(story, kind));
+      group.append(button);
+    }
+    const message = document.createElement('span');
+    message.className = 'vote-msg';
+    message.setAttribute('role', 'status');
+    host.append(group, message);
   }
-  const voted = mine.has(story) || read('v.'+story)==='1';
-  button.setAttribute('aria-pressed',String(voted));
-  button.disabled = voted || busy.has(story);
-  button.firstChild.textContent = busy.has(story)?'Zapisuję…':voted?'Dolano!':'Dolewam!';
-  const count = counts?.[story];
-  button.lastChild.textContent = typeof count==='number' ? String(voted ? Math.max(1,count) : count) : '—';
-  button.lastChild.setAttribute('aria-label',typeof count==='number'?'Liczba głosów: '+button.lastChild.textContent:'Licznik chwilowo niedostępny');
+
+  const stored = read('v.' + story);
+  const selected = mine.get(story) || (stored === '1' ? 'znam' : stored);
+  for (const button of host.firstChild.children) {
+    const {kind} = button.dataset;
+    const pressed = selected === kind;
+    button.setAttribute('aria-pressed', String(pressed));
+    button.disabled = Boolean(selected) || busy.has(story);
+    const count = counts[story]?.[kind];
+    button.lastChild.textContent = typeof count === 'number' ? String(pressed ? Math.max(1, count) : count) : '—';
+  }
   host.lastChild.textContent = messages.get(story) || '';
 }
+
 export function drawReactions() {
   document.querySelectorAll('[data-reaction]').forEach(update);
 }
 
 export async function loadCounts() {
-  if (!preview) {
-    try {
-      const res = await fetch('/api/glosy');
-      if (!res.ok) throw Error();
-      const data = await res.json();
-      if (!data.counts) throw Error();
-      counts=data.counts;
-    } catch { /* Keep the last confirmed values if available. */ }
-  }
+  try {
+    const res = await fetch('/api/glosy');
+    if (!res.ok) throw Error();
+    counts = (await res.json()).counts;
+  } catch { /* Keep the last confirmed counts. */ }
   drawReactions();
+  return counts;
 }
 
-async function vote(story) {
-  if (preview) {
-    messages.set(story,'Głosowanie działa na stronie po podłączeniu Cloudflare.');
-    drawReactions(); return;
-  }
-  if (busy.has(story) || mine.has(story) || read('v.'+story)==='1') return;
-  busy.add(story);messages.delete(story);drawReactions();
+async function vote(story, kind) {
+  if (busy.has(story) || mine.has(story) || read('v.' + story)) return;
+  busy.add(story);
+  messages.set(story, 'Zapisuję…');
+  drawReactions();
   try {
-    let id = read('browser') || volatileId;
-    if (!id) {
-      id=crypto.randomUUID();volatileId=id;write('browser',id);
-    }
-    const res=await fetch('/api/glosy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({story,browserId:id})});
-    const data=await res.json().catch(()=>({}));
-    if (!res.ok || !data.accepted) throw Error(data.error || 'Brak potwierdzenia. Spróbuj ponownie.');
-    mine.add(story);write('v.'+story,'1');
-    messages.set(story,'Twój głos został zapisany.');
-    // One confirmed vote is a lower bound while the distributed total is propagating.
-    clearTimeout(refreshTimer);refreshTimer=setTimeout(loadCounts,125000);
-  } catch (err) {messages.set(story,err.message==='Failed to fetch'?'Brak połączenia. Spróbuj ponownie.':err.message)}
-  finally {busy.delete(story);drawReactions()}
+    const id = read('browser') || volatileId || crypto.randomUUID();
+    volatileId = id;
+    write('browser', id);
+    const res = await fetch('/api/glosy', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({story, kind, browserId:id})
+    });
+    const data = await res.json();
+    if (!res.ok || !data.accepted) throw Error(data.error || 'Spróbuj ponownie.');
+    mine.set(story, data.kind);
+    write('v.' + story, data.kind);
+    messages.set(story, 'Reakcja zapisana.');
+    await loadCounts();
+  } catch (error) {
+    messages.set(story, error.message === 'Failed to fetch' ? 'Brak połączenia. Spróbuj ponownie.' : error.message);
+  } finally {
+    busy.delete(story);
+    drawReactions();
+  }
 }
-window.addEventListener('storage',event=>{if(event.key?.startsWith(prefix+'v.')) drawReactions()});
+window.addEventListener('storage', event => { if (event.key?.startsWith(prefix + 'v.')) drawReactions(); });
