@@ -1,5 +1,23 @@
 # Wina Handlowca — od pliku ZIP do działającej strony
 
+Bieżąca konfiguracja historii, moderacji i migracji głosów w Workers
+jest opisana w [instrukcji etapu 2](ETAP-2.md). Sekcje poniżej dokumentują
+także wcześniejszą wersję, w której katalog był plikiem publicznym,
+głosy zapisywał KV, a zgłoszenia trafiały do Formspree.
+
+> Obecna domena korzysta z Workera `wina-handlowca-pl`. Plik
+> `wrangler.jsonc` udostępnia katalog `public`, a `worker.js` przekazuje
+> żądania API do tych samych funkcji, których używa Pages. Instrukcja Pages
+> poniżej dotyczy osobnego wdrożenia w Pages.
+>
+> Workers Builds tworzy podgląd gałęzi poleceniem `npx wrangler preview`.
+> Podgląd ma osobny magazyn `wina-glosy-testowe` podpięty w sekcji
+> `previews` pliku `wrangler.jsonc`. Do testu zapisu głosu i formularza
+> ustaw w podglądzie `VOTE_SECRET` oraz `FORMSPREE_ID`, używając osobnego
+> sekretu i formularza testowego. Po ustawieniu danych kontaktowych
+> wykonaj próby z punktu 6. Produkcyjne powiązania i sekrety skonfiguruj
+> oddzielnie przed wdrożeniem produkcyjnym.
+
 Do pierwszego uruchomienia wystarczą przeglądarka, skrzynka odbiorcza i konta w GitHub, Cloudflare oraz Formspree. Zacznij od podglądu na adresie Cloudflare. Własną domenę podepniesz po sprawdzeniu, że głosy się zapisują, a przykładowa historia faktycznie przychodzi e-mailem.
 
 ## 1. Rozpakuj stronę i wpisz dane kontaktowe
@@ -56,9 +74,9 @@ Do pierwszego uruchomienia wystarczą przeglądarka, skrzynka odbiorcza i konta 
 ## 6. Sprawdź podgląd przed podpięciem domeny
 
 1. W GitHub otwórz repozytorium. Z listy gałęzi przy nazwie **main** utwórz gałąź **proba**. Na tej gałęzi popraw np. jedno słowo w dokumencie wdrożeniowym, zapisz zmianę i otwórz **Pull requests → New pull request**, wybierając `main` jako bazę i `proba` jako zmiany. W Pages pod **Deployments** wybierz pozycję typu **Preview** dla `proba` i jej adres. Podgląd może być osiągalny dla osoby mającej jego link. Nie wprowadzaj prawdziwych danych klientów.
-2. Na telefonie dotknij butelki trzy razy. Sprawdź wszystkie powody, zamknij i otwórz ponownie. W Piwniczce przełączaj pięć szczepów i otwórz bezpośredni link do jednej historii.
-3. Z dwóch różnych profili przeglądarki dolej do tej samej historii, a następnie odśwież stronę. Każdy profil powinien mieć jeden głos. W zwykłym i prywatnym oknie upewnij się, że przeglądarki nie dzielą danych. Suma w KV może odświeżyć się z opóźnieniem. Ponowne wyświetlenie tej historii w karuzeli i w piwniczce powinno pokazać ten sam stan reakcji.
-4. Wygeneruj etykietę z polskimi znakami i długą nazwą. Pobierz PNG i otwórz go w galerii. Zakręć kołem przyciskiem i gestem. Sprawdź wyjaśnienie tłumacza i skopiuj wymówkę do pustej wiadomości.
+2. Na telefonie dotknij butelki raz i sprawdź, czy historia pojawi się po około siedmiu sekundach. Zamknij butelkę, otwórz ponownie i dotknij kilka razy, aby przyspieszyć otwarcie do trzech sekund. Użyj przycisku „Nalej następną” i sprawdź, czy historia się nie powtarza w obrębie cyklu. W Piwniczce przełączaj pięć szczepów i otwórz link udostępniony z butelki.
+3. Z dwóch różnych profili przeglądarki dolej do tej samej historii, a następnie odśwież stronę. Każdy profil powinien mieć jeden głos. W zwykłym i prywatnym oknie upewnij się, że przeglądarki nie dzielą danych. Suma w KV może odświeżyć się z opóźnieniem. Ponowne wyświetlenie tej historii w butelce i w Piwniczce powinno pokazać ten sam stan reakcji.
+4. Otwórz zakładkę „Zabawy” i wygeneruj etykietę z polskimi znakami i długą nazwą. Pobierz PNG i otwórz go w galerii. Zakręć kołem przyciskiem i gestem. Sprawdź wyjaśnienie tłumacza i skopiuj wymówkę do pustej wiadomości.
 5. Na prawdziwym adresie podglądu spróbuj wysłać pusty formularz i formularz bez akceptacji. Następnie prześlij krótki fikcyjny wpis z wyróżniającym go słowem. Sprawdź tę samą treść w panelu testowego formularza oraz w swojej skrzynce, także w Spamie. Usuń próbkę z obu miejsc. Otwórz **Zgłoś naruszenie** przy historii i sprawdź, czy e-mail ma właściwego odbiorcę i wskazuje właściwy wpis.
 6. Sprawdź, czy obie strony prawne pokazują Twoje poprawne dane i okres retencji. Przy dobrej wersji wybierz w GitHub **Merge pull request**. Zmiany trafią do gałęzi produkcyjnej. Otwórz główny adres `.pages.dev`. Liczniki mają zaczynać się od zera. Po uruchomieniu produkcji sprawdź także rzeczywisty odbiór zgłoszenia przez formularz produkcyjny. Oznacz je w treści jako próbne.
 
@@ -86,7 +104,7 @@ Do pierwszego uruchomienia wystarczą przeglądarka, skrzynka odbiorcza i konta 
    ```
 
 3. `id` to nowy, unikalny zapis małymi literami bez polskich znaków, z cyframi i łącznikami. `category` przyjmuje jedną z wartości `pinot`, `cabernet`, `riesling`, `merlot`, `prosecco`. `title` to nagłówek, `body` to historia. W tekście możesz używać polskich cudzysłowów „ ”. Zewnętrzne cudzysłowy w składni JSON pozostają proste i podwójne.
-4. Przy korekcie historii poprawiaj `title` lub `body`, zachowując `id` przypisane do linku i głosów. Przy usuwaniu wpisu redakcyjnego usuń cały obiekt oraz odpowiedni przecinek. Jeżeli wycofujesz jeden z dziesięciu oryginalnych powodów, sprawdź również karuzelę w **public/index.html**, w której znajduje się zachowana wersja źródłowa. Przy trwałym wycofaniu usuń w KV zapisy tej historii zgodnie z opisem utrzymania poniżej.
+4. Przy korekcie historii poprawiaj `title` lub `body`, zachowując `id` przypisane do linku i głosów. Przy usuwaniu wpisu redakcyjnego usuń cały obiekt oraz odpowiedni przecinek. Przy trwałym wycofaniu usuń w KV zapisy tej historii zgodnie z opisem utrzymania poniżej.
 5. Wybierz **Commit changes** i zapisz najpierw na osobnej gałęzi, jak w punkcie 6. Otwórz podgląd, wybierz szczep i sprawdź nową historię oraz reakcję. Scal zmianę z `main`. Historia będzie dostępna po zakończeniu automatycznego wdrożenia. Gdy pojawia się błąd całej listy, cofnij edycję i sprawdź przecinki oraz cudzysłowy.
 
 ## 9. Odbieranie i usuwanie zgłoszeń

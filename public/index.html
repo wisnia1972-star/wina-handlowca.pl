@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>w ferworze walki · Wina Handlowca</title>
-<meta name="description" content="No i czyja to wina? Odkorkuj butelkę i poznaj dziesięć powodów, dla których pada na handlowca.">
-<meta property="og:title" content="Wina Handlowca — w ferworze walki">
-<meta property="og:description" content="No i czyja to wina? Odkorkuj butelkę i poznaj dziesięć powodów, dla których pada na handlowca.">
+<title>Historie z życia handlowca i humor o sprzedaży · Wina Handlowca</title>
+<meta name="description" content="Krótkie historie z życia handlowca o targetach, rabatach i klientach. Odkorkuj butelkę, wylosuj wpis i dodaj własną historię.">
+<meta property="og:title" content="Wina Handlowca — historie i humor o sprzedaży">
+<meta property="og:description" content="Krótkie historie z życia handlowca o targetach, rabatach i klientach. Odkorkuj butelkę, wylosuj wpis i dodaj własną historię.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://winahandlowca.pl">
-<link rel="canonical" href="https://winahandlowca.pl">
+<meta property="og:url" content="https://winahandlowca.pl/">
+<link rel="canonical" href="https://winahandlowca.pl/">
 <meta property="og:image" content="https://winahandlowca.pl/assets/karta-udostepniania.png">
 <meta property="og:image:alt" content="Wina Handlowca — satyryczna karta win ze świata sprzedaży">
 <meta property="og:locale" content="pl_PL">
@@ -22,22 +22,21 @@
 <body id="gora"><a class="skip" href="#piwniczka">Przejdź do Piwniczki</a>
 <header class="mast">
 <div class="wrap topbar"><a class="brand" href="#gora"><img src="/assets/sygnet.svg" width="40" height="40" alt="">Wina Handlowca</a>
-<nav aria-label="Nawigacja główna"><a href="#piwniczka">Piwniczka</a><a href="#etykieta">Etykieta</a><a href="#narzedzia">Narzędzia</a>
+<nav aria-label="Nawigacja główna"><a href="#piwniczka">Piwniczka</a><a href="/zabawy/">Zabawy</a>
 </nav><a class="header-cta" href="#dolej">Dolej swoją winę</a>
 </div>
 </header>
 <main>
 <section class="hero wrap" aria-labelledby="tytul">
-<div class="hero-copy"><span class="eyebrow with-line">w ferworze walki</span>
-<h1 id="tytul">Wina<br><em>Handlowca</em><span class="period">.</span></h1>
-<p class="hero-lead">Satyryczna karta win dla ludzi ze sprzedaży.</p>
-<p class="hero-sub">Od pierwszego telefonu po ostatni rabat. Krótkie historie o tym, jak to się stało, że znowu padło na nas.</p><a href="#piwniczka" class="button wine">Otwórz Kartę Win</a>
+<div class="hero-copy">
+<h1 id="tytul">Wina <em>Handlowca</em><span class="period">.</span></h1>
+<p class="hero-lead">Krótkie historie z życia handlowca. O targetach, rabatach i klientach.</p>
 </div>
 <div class="exhibit-frame">
 <div class="bottle-stage">
   <div class="bottle-exhibit">
     <div class="bottle-breath">
-      <button id="bottle" type="button" aria-label="Odkorkuj butelkę" aria-describedby="hint" aria-controls="reward" aria-expanded="false">
+      <button id="bottle" type="button" disabled aria-label="Odkorkuj butelkę" aria-describedby="bottle-status" aria-controls="reward" aria-expanded="false">
 <svg viewBox="0 0 260 580" aria-hidden="true"><defs>
 <path id="body" d="M109 67Q130 63 151 67L150 157C150 184 177 195 192 217Q207 236 207 262L207 516Q207 539 194 543Q130 558 66 543Q53 539 53 516L53 262Q53 236 68 217C83 195 110 184 110 157Z"/><clipPath id="inside"><use href="#body"/></clipPath>
 <linearGradient id="glass"><stop stop-color="#eeb7d4"/><stop offset=".027" stop-color="#63384f"/><stop offset=".08" stop-color="#ac728e" stop-opacity=".7"/><stop offset=".17" stop-color="#4d344f" stop-opacity=".75"/><stop offset=".4" stop-color="#241e35" stop-opacity=".72"/><stop offset=".66" stop-color="#102635" stop-opacity=".86"/><stop offset=".84" stop-color="#284652"/><stop offset=".935" stop-color="#77b6c8"/><stop offset=".96" stop-color="#243843"/><stop offset="1" stop-color="#acd9e5"/></linearGradient>
@@ -55,85 +54,30 @@
 <g fill="#eff0fc" text-anchor="middle" font-family="system-ui,sans-serif"><text x="130" y="308" font-size="6.6" letter-spacing="1.6">WINA HANDLOWCA</text><g transform="translate(130 324)" fill="none" stroke="#daeaff" stroke-width=".65"><path d="M-5 0l5-6 5 6-5 6Zm-14 0h8m12 0h8"/></g><use href="#name" fill="#d8d4ff" opacity=".55" filter="url(#halo)"/><use href="#name" fill="#726785" stroke="#9388af" transform="translate(1.15 1.6)" stroke-width=".9"/><use href="#name" fill="url(#ice)" stroke="#f0f6ff" stroke-width=".55"/><text x="130" y="420" font-size="7.6" letter-spacing="1.3">PINOT NOIR · Bieżący</text><text x="130" y="434" font-size="5.4" letter-spacing=".6">CZERWONE WYTRAWNE · 750 ML</text></g></svg>
       </button>
     </div>
-    <button class="bottle-hint" id="bottle-trigger" type="button" aria-controls="reward" aria-expanded="false"><span id="hint" role="status">Kliknij butelkę, aby odkorkować (0/3)</span></button>
+    <button class="bottle-hint" id="bottle-trigger" type="button" disabled aria-controls="reward" aria-expanded="false"><span id="hint">Odkorkuj butelkę</span></button>
+    <span class="sr-only" id="bottle-status" role="status"></span>
   </div>
   <section id="reward" aria-labelledby="bottle-heading" hidden>
-    <h2 id="bottle-heading" tabindex="-1">No i czyja to wina?</h2>
-    <div id="reasons" aria-live="polite" aria-atomic="true">
-    <article class="bottle-reason"><small>Powód 1 z 10</small>
-<h3>Miałem zapytać, kto podpisuje.</h3>
-<p>Trzy prezentacje dla kierownika. Na czwartej poznałem panią prezes. Ona też pierwszy raz słyszała o projekcie.</p>
-<div data-reaction="oryginal-01">
-</div>
-</article>
-    <article class="bottle-reason" hidden><small>Powód 2 z 10</small>
-<h3>Rabat dałem z rozpędu.</h3>
-<p>Klient zapytał o termin płatności. Zanim zdążył dokończyć, zszedłem z ceny o pięć procent.</p>
-<div data-reaction="oryginal-02">
-</div>
-</article>
-    <article class="bottle-reason" hidden><small>Powód 3 z 10</small>
-<h3>„Tak” wziąłem za zamówienie.</h3>
-<p>Klient powiedział: „Tak, proszę wysłać ofertę”. Do prognozy wpisałem pierwsze słowo.</p>
-<div data-reaction="oryginal-03">
-</div>
-</article>
-    <article class="bottle-reason" hidden><small>Powód 4 z 10</small>
-<h3>Budżet wyszedł przy kawie.</h3>
-<p>Ja wyceniałem wdrożenie na pół miliona. Klient miał pięćdziesiąt tysięcy. Kawa była już po trzecim spotkaniu.</p>
-<div data-reaction="oryginal-04">
-</div>
-</article>
-    <article class="bottle-reason" hidden><small>Powód 5 z 10</small>
-<h3>Pokazałem wszystkie funkcje.</h3>
-<p>Klient chciał wiedzieć, gdzie giną mu palety. Po godzinie wiedział, jak zmienić kolor wykresu.</p>
-<div data-reaction="oryginal-05">
-</div>
-</article>
-    <article class="bottle-reason" hidden><small>Powód 6 z 10</small>
-<h3>Obiecałem poniedziałek.</h3>
-<p>Dopiero potem zapytałem konsultanta, czy ma wolny termin. Miał. W listopadzie.</p>
-<div data-reaction="oryginal-06">
-</div>
-</article>
-    <article class="bottle-reason" hidden><small>Powód 7 z 10</small>
-<h3>Ustaliliśmy, że będziemy w kontakcie.</h3>
-<p>Klient czekał na moją propozycję terminu. Ja czekałem na jego telefon. Oboje dotrzymaliśmy słowa.</p>
-<div data-reaction="oryginal-07">
-</div>
-</article>
-    <article class="bottle-reason" hidden><small>Powód 8 z 10</small>
-<h3>Jedno zdanie schowałem w załączniku.</h3>
-<p>W ofercie była migracja danych. W załączniku — że klient zrobi ją sam. Czytaliśmy różne strony.</p>
-<div data-reaction="oryginal-08">
-</div>
-</article>
-    <article class="bottle-reason" hidden><small>Powód 9 z 10</small>
-<h3>Całą firmę znałem przez Tomka.</h3>
-<p>Kiedy Tomek zmienił pracę, zostałem z numerem do Tomka. I świetną relacją w zupełnie innej firmie.</p>
-<div data-reaction="oryginal-09">
-</div>
-</article>
-    <article class="bottle-reason" hidden><small>Powód 10 z 10</small>
-<h3>Odnowienie miałem w głowie.</h3>
-<p>Przypomnienie ustawiłem na dzień końca umowy. Klient wybrał dostawcę miesiąc wcześniej.</p>
-<div data-reaction="oryginal-10">
-</div>
-</article>
-    </div>
-    <div class="bottle-carousel-nav">
-      <button type="button" id="previous" aria-label="Poprzedni powód"></button>
-      <button type="button" id="next" aria-label="Następny powód"></button>
-    </div>
+    <h2 id="bottle-heading" tabindex="-1"></h2>
+    <p id="bottle-story"></p>
+    <div id="bottle-reaction"></div>
     <div class="bottle-actions">
-      <a href="#piwniczka">Wejdź do Piwniczki</a>
+      <button type="button" id="next-story">Nalej następną</button>
+      <button type="button" id="share-story">Wyślij koledze</button>
+      <a id="report-story" href="/zglos-naruszenie/">Zgłoś wpis</a>
       <button type="button" id="close">Zamknij butelkę</button>
     </div>
+    <p id="share-status" class="status" role="status"></p>
+    <input id="share-link" type="url" aria-label="Link do historii" readonly hidden>
   </section>
 </div>
 </div>
 </section>
 
+<section class="section wrap" id="featured" hidden>
+<h2>Wina tygodnia</h2>
+<div id="featured-story"></div>
+</section>
 <section class="section cellar" id="piwniczka">
 <div class="wrap">
 <div class="cellar-intro">
@@ -147,76 +91,24 @@
 </div>
 </div>
 <h3 class="choose-title">Który szczep smakuje jak Twój tydzień?</h3>
-<p class="choose-desc">Wybierz poniżej. A gdy trafisz na historię, którą znasz aż za dobrze, kliknij „Dolewam!”.</p>
+<p class="choose-desc">Wybierz szczep i sposób czytania.</p>
 <div id="szczepy" role="group" aria-label="Wybierz szczep">
 </div>
-<div id="selection">
+<div id="story-order" role="group" aria-label="Sposób czytania">
+<button class="grape" type="button" data-order="newest" aria-pressed="true" aria-controls="stories">Najnowsze</button>
+<button class="grape" type="button" data-order="best" aria-pressed="false" aria-controls="stories">Najlepsze</button>
+<button class="grape" type="button" data-order="random" aria-pressed="false" aria-controls="stories">Losowa</button>
+</div>
+<div id="selection" hidden>
 <h3 id="grape-name"></h3>
 <p id="grape-note"></p>
 </div>
 <div id="stories">
 </div>
-<p id="data-status" role="status"></p><noscript>Włącz JavaScript, aby otworzyć butelkę i wybrać historie.</noscript>
+<p id="data-status" role="status"></p><noscript>Butelka i filtry wymagają JavaScriptu. Historie możesz otworzyć z listy.</noscript>
 </div>
 </section>
 
-<section class="section wrap" id="etykieta">
-<p class="eyebrow with-line">Własna etykieta</p>
-<h2>Zabutelkuj <em>swój tydzień.</em></h2>
-<p class="section-lead">Nadaj mu szczep, opisz posmak negocjacji i zabierz swoją etykietę na poniedziałkowe spotkanie.</p>
-<div class="label-layout">
-<div class="canvas-mat"><canvas id="label-canvas" width="1080" height="1080" aria-label="Podgląd Twojej etykiety wina"></canvas>
-</div>
-<div class="label-fields">
-<label for="wine-name">Nazwa wina / szczep</label><input id="wine-name" maxlength="64" placeholder="Chardonnay Ostatniego Dnia Miesiąca">
-<div class="field-row">
-<div>
-<label for="wine-year">Rocznik / okres</label><input id="wine-year" maxlength="24" placeholder="Q4 2026">
-</div>
-<div>
-<label for="wine-strength">Stężenie</label><input id="wine-strength" maxlength="42" placeholder="14,5% czystego stresu">
-</div>
-</div>
-<label for="wine-notes">Nuty smakowe</label>
-<textarea id="wine-notes" maxlength="180" rows="3" placeholder="Zimna kawa, ostatni rabat i lekka nuta desperacji."></textarea>
-<div class="actions"><button class="button wine" type="button" id="save-label">Pobierz etykietę PNG</button><span class="meta">1080 × 1080 px</span><a id="label-file" hidden>Otwórz plik PNG</a>
-</div>
-<p class="status" role="status" id="label-status"></p>
-</div>
-</div>
-</section>
-
-<section class="section tools-section" id="narzedzia">
-<div class="wrap">
-<p class="eyebrow with-line">Narzędzia handlowca</p>
-<h2>Na trudne <em>rozmowy.</em></h2>
-<div class="tools-grid">
-<article class="tool wheel-tool">
-<h3>Czyja to wina?</h3>
-<p>Zakręć kołem i ustal, kto odpowiada za wynik.</p>
-<div class="wheel-box"><canvas id="wheel" width="640" height="640" aria-label="Koło z ośmioma polami, w tym pole Handlowiec"></canvas>
-</div><button class="button ghost" id="spin">Zakręć kołem</button>
-<p class="tool-result" id="verdict" role="status"></p>
-</article>
-<article class="tool">
-<h3>Tłumacz z korpo-handlowego</h3>
-<label for="phrase">Co padło na spotkaniu?</label>
-<select id="phrase"></select>
-<div class="paper-quote"><span class="eyebrow">Po polsku</span>
-<p id="meaning" aria-live="polite"></p>
-</div><button class="button ghost" id="next-phrase">Kolejne zdanie</button>
-</article>
-<article class="tool">
-<h3>Sommelier Kryzysowy</h3>
-<p>Gdy wynik jest poniżej planu, a raport ma wyjść za pięć minut.</p><button class="button ghost" id="rescue">Ratuj, nie dowiozłem targetu</button>
-<div class="paper-quote" id="excuse-box" hidden>
-<p id="excuse" aria-live="polite"></p><button class="text-btn" id="copy-excuse">Kopiuj do schowka</button>
-</div>
-<p class="status" id="copy-status" role="status"></p>
-</article>
-</div>
-</div>
-</section>
 <section class="section wrap submission" id="dolej">
 <div>
 <p class="eyebrow with-line">Do piwniczki</p>
@@ -226,6 +118,10 @@
 <form id="submit-story" method="post" action="/api/zgloszenie">
 <label for="submit-grape">Szczep</label>
 <select id="submit-grape" name="category" required><option value="">Wybierz szczep</option></select>
+<label for="submit-title">Tytuł</label>
+<input id="submit-title" name="title" maxlength="120" required>
+<label for="submit-author">Pseudonim (opcjonalnie)</label>
+<input id="submit-author" name="author" maxlength="40">
 <label for="story-text">Twoja historia</label>
 <p class="field-help" id="anon-warning">Zero nazwisk, nazw firm i danych pozwalających zidentyfikować klienta lub pracodawcę. Tylko czysta esencja absurdalnych sytuacji.</p>
 <textarea id="story-text" name="story" rows="5" required minlength="15" maxlength="1600" aria-describedby="anon-warning" placeholder="Miał być tylko jeden drobny rabat…"></textarea>
@@ -243,7 +139,5 @@
 </nav>
 </div>
 </footer>
-<script type="module" src="/assets/butelka.js"></script>
 <script type="module" src="/assets/app.js"></script>
-<script type="module" src="/assets/etykieta.js"></script>
 </body></html>

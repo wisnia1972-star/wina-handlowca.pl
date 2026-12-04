@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zabawy dla handlowców i tłumacz korpomowy · Wina Handlowca</title>
+<meta name="description" content="Tłumacz korpomowy, generator etykiet i zabawy o pracy w sprzedaży. Sprawdź, co klient miał na myśli.">
+<link rel="canonical" href="https://winahandlowca.pl/zabawy/">
+<meta property="og:title" content="Zabawy dla handlowców · Wina Handlowca">
+<meta property="og:description" content="Tłumacz korpomowy, generator etykiet i zabawy o pracy w sprzedaży.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://winahandlowca.pl/zabawy/">
+<meta property="og:image" content="https://winahandlowca.pl/assets/karta-udostepniania.png">
+<meta property="og:locale" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/sygnet.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body><a class="skip" href="#zabawy">Przejdź do zabaw</a>
+<header class="mast">
+<div class="wrap topbar"><a class="brand" href="/"><img src="/assets/sygnet.svg" width="40" height="40" alt="">Wina Handlowca</a>
+<nav aria-label="Nawigacja główna"><a href="/#piwniczka">Piwniczka</a><a href="/zabawy/" aria-current="page">Zabawy</a>
+</nav><a class="header-cta" href="/#dolej">Dolej swoją winę</a>
+</div>
+</header>
+<main id="zabawy">
+<div class="wrap"><h1 class="games-heading">Zabawy</h1></div>
+<section class="section wrap" id="etykieta">
+<p class="eyebrow with-line">Własna etykieta</p>
+<h2>Zabutelkuj <em>swój tydzień.</em></h2>
+<p class="section-lead">Nadaj mu szczep, opisz posmak negocjacji i zabierz swoją etykietę na poniedziałkowe spotkanie.</p>
+<div class="label-layout">
+<div class="canvas-mat"><canvas id="label-canvas" width="1080" height="1080" aria-label="Podgląd Twojej etykiety wina"></canvas>
+</div>
+<div class="label-fields">
+<label for="wine-name">Nazwa wina / szczep</label><input id="wine-name" maxlength="64" placeholder="Chardonnay Ostatniego Dnia Miesiąca">
+<div class="field-row">
+<div>
+<label for="wine-year">Rocznik / okres</label><input id="wine-year" maxlength="24" placeholder="Q4 2026">
+</div>
+<div>
+<label for="wine-strength">Stężenie</label><input id="wine-strength" maxlength="42" placeholder="14,5% czystego stresu">
+</div>
+</div>
+<label for="wine-notes">Nuty smakowe</label>
+<textarea id="wine-notes" maxlength="180" rows="3" placeholder="Zimna kawa, ostatni rabat i lekka nuta desperacji."></textarea>
+<div class="actions"><button class="button wine" type="button" id="save-label">Pobierz etykietę PNG</button><span class="meta">1080 × 1080 px</span><a id="label-file" hidden>Otwórz plik PNG</a>
+</div>
+<p class="status" role="status" id="label-status"></p>
+</div>
+</div>
+</section>
+
+<section class="section tools-section" id="narzedzia">
+<div class="wrap">
+<p class="eyebrow with-line">Narzędzia handlowca</p>
+<h2>Na trudne <em>rozmowy.</em></h2>
+<div class="tools-grid">
+<article class="tool wheel-tool">
+<h3>Czyja to wina?</h3>
+<p>Zakręć kołem i ustal, kto odpowiada za wynik.</p>
+<div class="wheel-box"><canvas id="wheel" width="640" height="640" aria-label="Koło z ośmioma polami, w tym pole Handlowiec"></canvas>
+</div><button class="button ghost" id="spin">Zakręć kołem</button>
+<p class="tool-result" id="verdict" role="status"></p>
+</article>
+<article class="tool">
+<h3>Tłumacz z korpo-handlowego</h3>
+<label for="phrase">Co padło na spotkaniu?</label>
+<select id="phrase"></select>
+<div class="paper-quote"><span class="eyebrow">Po polsku</span>
+<p id="meaning" aria-live="polite"></p>
+</div><button class="button ghost" id="next-phrase">Kolejne zdanie</button>
+</article>
+<article class="tool">
+<h3>Sommelier Kryzysowy</h3>
+<p>Gdy wynik jest poniżej planu, a raport ma wyjść za pięć minut.</p><button class="button ghost" id="rescue">Ratuj, nie dowiozłem targetu</button>
+<div class="paper-quote" id="excuse-box" hidden>
+<p id="excuse" aria-live="polite"></p><button class="text-btn" id="copy-excuse">Kopiuj do schowka</button>
+</div>
+<p class="status" id="copy-status" role="status"></p>
+</article>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap foot"><a class="brand" href="/"><img src="/assets/sygnet.svg" width="32" height="32" alt="">Wina Handlowca</a>
+<nav aria-label="Informacje"><a href="/regulamin/">Regulamin</a><a href="/prywatnosc/">Polityka Prywatności</a><a href="/zglos-naruszenie/">Zgłoś naruszenie</a>
+</nav>
+</div>
+</footer>
+<script type="module" src="/assets/zabawy.js"></script>
+<script type="module" src="/assets/etykieta.js"></script>
+</body>
+</html>

@@ -7,7 +7,7 @@ async function configureContact() {
   const story = (new URL(location.href)).searchParams.get('historia') || '';
   const safeId = /^[a-z0-9-]{1,80}$/.test(story) ? story : '';
   const subject = 'Zgłoszenie naruszenia'+(safeId?' · '+safeId:'')+' · Wina Handlowca';
-  const text = 'Wpis: '+(safeId?'https://winahandlowca.pl/#historia-'+safeId:'[podaj link lub tytuł wpisu]')+'\nPowód zgłoszenia: ';
+  const text = 'Wpis: '+(safeId?'https://winahandlowca.pl/historia/'+safeId+'/':'[podaj link lub tytuł wpisu]')+'\nPowód zgłoszenia: ';
   for (const node of document.querySelectorAll('[data-contact]')) {
     if (ready) {
       const a = document.createElement('a');
