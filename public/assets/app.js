@@ -1,6 +1,6 @@
 import {getData,preview} from './dane.js';
 import {drawReactions,loadCounts} from './glosy.js';
-import {startWheel} from './kolo.js';
+import {startBottle} from './butelka.js';
 
 const $ = id => document.getElementById(id);
 function el(tag,text='',name='') {
@@ -46,31 +46,6 @@ function showCatalogue({categories,stories}) {
     requestAnimationFrame(()=>{const node=$('historia-'+story.id);node.focus({preventScroll:true});node.scrollIntoView({block:'center'})});
   }
   select(categories[0].id);followHash();window.addEventListener('hashchange',followHash);
-  // Keep the preserved carousel wording and the live catalogue on the same report links.
-  document.querySelectorAll('#reasons [data-reaction]').forEach(node=>{
-    const a=el('a','Zgłoś wpis','report-link');a.href=reportUrl(node.dataset.reaction);node.after(a);
-  });
-}
-function tools({translations,excuses,verdicts}){
-  const picker=$('phrase');
-  translations.forEach((line,i)=>picker.add(new Option(line.speaker+' · '+line.phrase,String(i))));
-  function translate(){ $('meaning').textContent=translations[picker.selectedIndex].meaning }
-  picker.addEventListener('change',translate);
-  $('next-phrase').addEventListener('click',()=>{picker.selectedIndex=(picker.selectedIndex+1)%translations.length;translate()});
-  translate();startWheel(verdicts);
-  let old=-1;
-  $('rescue').addEventListener('click',()=>{
-    old=old<0?Math.floor(Math.random()*excuses.length):(old+1+Math.floor(Math.random()*Math.max(1,excuses.length-1)))%excuses.length;
-    $('excuse').textContent=excuses[old];$('excuse-box').hidden=false;$('copy-status').textContent='';
-  });
-  $('copy-excuse').addEventListener('click',async()=>{
-    try{await navigator.clipboard.writeText($('excuse').textContent);$('copy-status').textContent='Skopiowano do schowka.'}
-    catch{
-      const selection=getSelection(), range=document.createRange();range.selectNodeContents($('excuse'));selection.removeAllRanges();selection.addRange(range);
-      let copied=false;try{copied=document.execCommand('copy')}catch{}
-      $('copy-status').textContent=copied?'Skopiowano do schowka.':'Tekst zaznaczony. Wybierz „Kopiuj” w menu urządzenia.';
-    }
-  });
 }
 const form=$('submit-story');
 form.addEventListener('submit',async event=>{
@@ -89,6 +64,11 @@ form.addEventListener('submit',async event=>{
   }catch(err){status.textContent=err.message==='Failed to fetch'?'Brak połączenia. Twoja historia pozostała w polu.':err.message}
   finally{submit.disabled=false}
 });
-getData('historie').then(showCatalogue).catch(()=>{$('data-status').textContent='Nie udało się wczytać Karty Win. Odśwież stronę.'});
-getData('teksty').then(tools).catch(()=>{$('meaning').textContent='Nie udało się wczytać tekstów. Odśwież stronę.'});
+getData('historie').then(catalogue => {
+  showCatalogue(catalogue);
+  startBottle(catalogue.stories, reportUrl);
+}).catch(() => {
+  $('data-status').textContent = 'Nie udało się wczytać Karty Win. Odśwież stronę.';
+  $('hint').textContent = 'Historie niedostępne. Odśwież stronę.';
+});
 loadCounts();

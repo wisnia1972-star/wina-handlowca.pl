@@ -301,28 +301,12 @@ h3 {
   font:600 clamp(1rem,1.55vw,1.25rem)/1.42 var(--sans);
 }
 
-.hero-sub,.section-lead,.intro-text,.choose-desc,.tool>p,.field-help {
+.section-lead,.intro-text,.choose-desc,.tool>p,.field-help {
   color:var(--muted);
 }
 
-.hero-sub {
-  max-width:28.5rem;
-  margin:.65rem 0 1.85rem;
-}
-
-.hero-copy .button {
-  gap:1rem;
-  padding-inline:1.35rem;
-  min-height:52px;
-}
-
-.hero-copy .button::after {
-  content:"";
-  width:.55rem;
-  height:.55rem;
-  border:solid currentColor;
-  border-width:0 2px 2px 0;
-  transform:translateY(-2px) rotate(45deg);
+.games-heading {
+  margin: clamp(2rem, 5vw, 4rem) 0 0;
 }
 
 .exhibit-frame {
@@ -854,9 +838,6 @@ footer {
   }
   .hero-lead {
     margin-top:.9rem;
-  }
-  .hero-sub {
-    margin:.5rem 0 1rem;
   }
   .exhibit-frame {
     padding:1rem;
