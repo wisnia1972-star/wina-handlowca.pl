@@ -5,13 +5,13 @@
 > żądania API do tych samych funkcji, których używa Pages. Instrukcja Pages
 > poniżej dotyczy osobnego wdrożenia w Pages.
 >
-> Do testów w Workers użyj osobnego Workera pod adresem `workers.dev` z
-> testowym KV i testowym Formspree. W **Workers & Pages → projekt testowy →
-> Settings** dodaj powiązanie KV `VOTES` oraz `VOTE_SECRET` i
-> `FORMSPREE_ID` zgodnie z punktami 4 i 5. Sprawdź najpierw, czy
-> `/api/glosy` zwraca JSON z licznikami, a potem wykonaj próbę formularza
-> opisaną w punkcie 6. Produkcyjny Worker i jego powiązanie KV sprawdź
-> niezależnie od wdrożenia testowego.
+> Workers Builds tworzy podgląd gałęzi poleceniem `npx wrangler preview`.
+> Podgląd ma osobny magazyn `wina-glosy-testowe` podpięty w sekcji
+> `previews` pliku `wrangler.jsonc`. Do testu zapisu głosu i formularza
+> ustaw w podglądzie `VOTE_SECRET` oraz `FORMSPREE_ID`, używając osobnego
+> sekretu i formularza testowego. Po ustawieniu danych kontaktowych
+> wykonaj próby z punktu 6. Produkcyjne powiązania i sekrety skonfiguruj
+> oddzielnie przed wdrożeniem produkcyjnym.
 
 Do pierwszego uruchomienia wystarczą przeglądarka, skrzynka odbiorcza i konta w GitHub, Cloudflare oraz Formspree. Zacznij od podglądu na adresie Cloudflare. Własną domenę podepniesz po sprawdzeniu, że głosy się zapisują, a przykładowa historia faktycznie przychodzi e-mailem.
 

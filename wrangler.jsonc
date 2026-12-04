@@ -2,7 +2,14 @@
   "name": "wina-handlowca-pl",
   "main": "worker.js",
   "compatibility_date": "2026-11-27",
-  "previews": {},
+  "previews": {
+    "kv_namespaces": [
+      {
+        "binding": "VOTES",
+        "id": "1eb3c45c43134b299298cab0b91d048a"
+      }
+    ]
+  },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
