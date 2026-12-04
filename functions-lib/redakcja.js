@@ -11,7 +11,9 @@ export async function editorial({request, env}, page) {
   if (!db) return json({error:'Baza jest niedostępna.'}, 503);
   if (page && request.method === 'GET') {
     return html('Panel redakcji', `<h1>Panel redakcji</h1>
-      <p role="status" id="editor-status"></p><div id="editor-queue"></div>
+      <details open><summary>Historie</summary><p role="status" id="editor-status"></p><div id="editor-queue"></div></details>
+      <details><summary>Propozycje tłumaczeń</summary><p role="status" id="translation-editor-status"></p><div id="translation-editor-queue"></div></details>
+      <script type="module" src="/assets/redakcja-tlumaczenia.js"></script>
       <script type="module" src="/assets/redakcja.js"></script>`);
   }
 

@@ -65,3 +65,12 @@ znacznik każdego głosu i zapisuje go jako „Znam to”. Powtórzenie importu
 pomija już obecne zapisy. Przed przełączeniem porównaj liczby głosów dla
 każdej historii z eksportem. Zachowaj starsze dane KV do czasu potwierdzenia
 wyniku migracji.
+
+## Kolejka propozycji do tłumacza w etapie 3
+
+Przed wdrożeniem etapu 3 wykonaj `npx wrangler d1 migrations apply STORIES --remote`.
+Migracja `0003_tlumaczenia.sql` dodaje osobną tabelę propozycji. W podglądzie
+etapu 3 została zastosowana do bazy testowej. Propozycję prześlesz na stronie
+Zabaw w sekcji Tłumacz. Po zalogowaniu do `/redakcja/` otwórz **Propozycje
+tłumaczeń**, popraw lub odrzuć wpis, albo opublikuj go i odśwież Tłumacz.
+Wygasłe propozycje są usuwane przez codzienne czyszczenie.

@@ -26,8 +26,7 @@ function paint() {
   ctx.beginPath();ctx.arc(0,0,24,0,tau);ctx.fillStyle='#52377f';ctx.fill();
   ctx.beginPath();ctx.arc(0,0,13,0,tau);ctx.fillStyle='#f86ab4';ctx.fill();ctx.restore();
 }
-export function startWheel(verdicts) {
-  let last=-1;
+export function startWheel(onVerdict) {
   function spin(force=0) {
     if (spinning) return;
     spinning=true;control.disabled=true;result.textContent='Koło się kręci…';
@@ -42,8 +41,7 @@ export function startWheel(verdicts) {
       angle=initial+delta*(1-(1-t)**4);paint();
       if(t<1){requestAnimationFrame(frame);return}
       angle=target;paint();spinning=false;control.disabled=false;
-      last=verdicts.length>1?(last+1+Math.floor(Math.random()*(verdicts.length-1)))%verdicts.length:0;
-      result.textContent='Handlowiec. '+verdicts[last];
+      onVerdict();
     }
     requestAnimationFrame(frame);
   }

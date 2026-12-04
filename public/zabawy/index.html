@@ -24,7 +24,15 @@
 </div>
 </header>
 <main id="zabawy">
-<div class="wrap"><h1 class="games-heading">Zabawy</h1></div>
+<div class="wrap"><h1 class="games-heading">Zabawy</h1>
+<nav class="actions games-nav" aria-label="Wybierz zabawę"><a href="#etykieta">Etykieta</a><a href="#label-gift">Butelka dla kolegi</a><a href="#sad">Sąd</a><a href="#tlumacz">Tłumacz</a><a href="#raport">Raport</a><a href="#quiz">Quiz</a><a href="#odznaki">Moja piwniczka</a></nav>
+</div>
+<section class="section wrap" id="butelka-dla-kolegi" hidden>
+<h2>Butelka dla kolegi</h2>
+<div class="gift-bottle" aria-hidden="true"><span></span></div>
+<p id="gift-status" role="status"></p>
+<button class="button wine" type="button" id="gift-open">Odkorkuj butelkę</button>
+</section>
 <section class="section wrap" id="etykieta">
 <p class="eyebrow with-line">Własna etykieta</p>
 <h2>Zabutelkuj <em>swój tydzień.</em></h2>
@@ -33,6 +41,14 @@
 <div class="canvas-mat"><canvas id="label-canvas" width="1080" height="1080" aria-label="Podgląd Twojej etykiety wina"></canvas>
 </div>
 <div class="label-fields">
+<div class="field-row">
+<label>Wzór<select id="label-theme"><option value="reserva">Reserva Targetowa</option><option value="mlode">Młode Wino</option><option value="jubileusz">Rocznik Jubileuszowy</option></select></label>
+<label>Format<select id="label-format"><option value="square">Kwadrat</option><option value="portrait">Pionowy</option></select></label>
+</div>
+<div class="field-row">
+<label>Pieczątka<select id="label-stamp"><option value="">Bez pieczątki</option><option>Rabat ostateczny</option><option>Do podpisu</option><option>Zamknięte w CRM</option></select></label>
+<button class="button ghost" type="button" id="label-random">Losuj zestaw</button>
+</div>
 <label for="wine-name">Nazwa wina / szczep</label><input id="wine-name" maxlength="64" placeholder="Chardonnay Ostatniego Dnia Miesiąca">
 <div class="field-row">
 <div>
@@ -44,9 +60,12 @@
 </div>
 <label for="wine-notes">Nuty smakowe</label>
 <textarea id="wine-notes" maxlength="180" rows="3" placeholder="Zimna kawa, ostatni rabat i lekka nuta desperacji."></textarea>
-<div class="actions"><button class="button wine" type="button" id="save-label">Pobierz etykietę PNG</button><span class="meta">1080 × 1080 px</span><a id="label-file" hidden>Otwórz plik PNG</a>
+<div class="actions"><button class="button wine" type="button" id="save-label">Pobierz etykietę PNG</button><button class="button ghost" type="button" id="share-label">Udostępnij</button><a id="label-file" hidden>Otwórz plik PNG</a>
 </div>
 <p class="status" role="status" id="label-status"></p>
+<p class="field-help">Każdy z linkiem do butelki może odczytać treść etykiety.</p>
+<button class="button ghost" type="button" id="label-gift">Utwórz link do butelki dla kolegi</button>
+<input id="gift-link" type="url" aria-label="Link do butelki" readonly hidden>
 </div>
 </div>
 </section>
@@ -56,31 +75,67 @@
 <p class="eyebrow with-line">Narzędzia handlowca</p>
 <h2>Na trudne <em>rozmowy.</em></h2>
 <div class="tools-grid">
-<article class="tool wheel-tool">
-<h3>Czyja to wina?</h3>
-<p>Zakręć kołem i ustal, kto odpowiada za wynik.</p>
-<div class="wheel-box"><canvas id="wheel" width="640" height="640" aria-label="Koło z ośmioma polami, w tym pole Handlowiec"></canvas>
-</div><button class="button ghost" id="spin">Zakręć kołem</button>
+<article class="tool wheel-tool" id="sad">
+<h3>Sąd nad wynikiem</h3>
+<label>Zarzut<select id="charge"><option>Pusty lejek</option><option>Rabat z rozpędu</option><option>Podpis widmo</option></select></label>
+<label>Imię na obrazku (opcjonalnie)<input id="court-name" maxlength="40" autocomplete="off"></label>
+<div class="wheel-box"><canvas id="wheel" width="640" height="640" aria-label="Koło sądowe"></canvas></div>
+<div class="actions"><button type="button" class="button ghost" id="spin">Ogłoś wyrok</button><button type="button" class="button ghost" id="share-verdict" disabled>Udostępnij werdykt</button></div>
 <p class="tool-result" id="verdict" role="status"></p>
+<label>Tryb zespołowy · imiona po przecinku<input id="team-names" maxlength="240" autocomplete="off"></label>
+<button type="button" class="button ghost" id="coffee">Kto stawia kawę?</button>
+<canvas id="verdict-preview" hidden aria-label="Obraz z werdyktem"></canvas>
+<p id="court-status" role="status" class="status"></p>
 </article>
-<article class="tool">
+<article class="tool" id="tlumacz">
 <h3>Tłumacz z korpo-handlowego</h3>
-<label for="phrase">Co padło na spotkaniu?</label>
-<select id="phrase"></select>
-<div class="paper-quote"><span class="eyebrow">Po polsku</span>
-<p id="meaning" aria-live="polite"></p>
-</div><button class="button ghost" id="next-phrase">Kolejne zdanie</button>
+<label>Kto mówi?<select id="speaker"><option value="">Wszyscy</option><option>Klient</option><option>Szef</option></select></label>
+<label for="phrase">Co padło na spotkaniu?</label><select id="phrase"></select>
+<div class="paper-quote"><p id="meaning" aria-live="polite"></p></div>
+<div class="actions">
+<button type="button" class="button ghost" id="next-phrase">Losuj</button>
+<button type="button" class="button ghost" id="daily-phrase">Zdanie dnia</button>
+<button type="button" class="button ghost" id="copy-phrase">Kopiuj</button>
+<button type="button" class="button ghost" id="share-phrase">Udostępnij</button>
+</div>
+<p id="translation-status" role="status" class="status"></p>
+<details><summary>Zaproponuj zdanie</summary>
+<form id="translation-form">
+<label>Osoba<select name="speaker" required><option>Klient</option><option>Szef</option></select></label>
+<label>Zdanie<input name="phrase" maxlength="180" required></label>
+<label>Tłumaczenie<textarea name="meaning" maxlength="400" rows="3" required></textarea></label>
+<label class="check"><input name="accept" type="checkbox" required><span>Akceptuję <a href="/regulamin/">Regulamin</a> i <a href="/prywatnosc/">Politykę Prywatności</a>.</span></label>
+<div class="trap" inert aria-hidden="true"><label>Zostaw puste<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit" class="button ghost">Wyślij do redakcji</button>
+<p id="translation-submit-status" role="status" class="status"></p>
+</form>
+</details>
 </article>
-<article class="tool">
-<h3>Sommelier Kryzysowy</h3>
-<p>Gdy wynik jest poniżej planu, a raport ma wyjść za pięć minut.</p><button class="button ghost" id="rescue">Ratuj, nie dowiozłem targetu</button>
+<article class="tool" id="raport">
+<h3>Generator raportu kryzysowego</h3>
+<label>Sytuacja<select id="report-situation"><option value="target">Brak targetu</option><option value="podpis">Przesunięty podpis</option><option value="rabat">Za duży rabat</option><option value="lejek">Pusty lejek</option></select></label>
+<label>Ton<select id="report-tone"><option value="soft">Dyplomatycznie</option><option value="corpo">Korpo</option><option value="bold">Odważnie</option></select></label>
+<button class="button ghost" id="rescue" type="button">Wygeneruj raport</button>
 <div class="paper-quote" id="excuse-box" hidden>
-<p id="excuse" aria-live="polite"></p><button class="text-btn" id="copy-excuse">Kopiuj do schowka</button>
+<p id="report-score"></p><pre id="excuse" aria-live="polite"></pre>
+<button class="text-btn" id="copy-excuse" type="button">Kopiuj mail</button>
 </div>
 <p class="status" id="copy-status" role="status"></p>
 </article>
 </div>
 </div>
+</section>
+<section class="section wrap" id="quiz">
+<h2>Co klient miał na myśli?</h2>
+<form id="quiz-form"></form>
+<p id="quiz-result" role="status"></p>
+<button class="button ghost" id="quiz-image" type="button" hidden>Pobierz wynik PNG</button>
+<p id="quiz-status" role="status"></p>
+</section>
+<section class="section wrap" id="odznaki">
+<h2>Moja piwniczka</h2>
+<p>Odznaki zapisują się w tej przeglądarce.</p>
+<ul id="badge-list"></ul>
 </section>
 </main>
 <footer>
