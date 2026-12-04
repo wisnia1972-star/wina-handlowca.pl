@@ -944,3 +944,33 @@ footer {
 #editor-queue input, #editor-queue select, #editor-queue textarea {
   width:100%;
 }
+
+
+.games-nav { margin-block: 1rem; }
+.games-nav a { padding-block: .5rem; }
+.tool input, .tool select, .tool textarea, .label-fields select { width: 100%; }
+.tool label, .label-fields label { display: block; margin-top: .75rem; }
+.tool details { margin-top: 1rem; }
+.tool .actions { margin-top: .75rem; }
+#excuse { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+#quiz-form fieldset { margin: 1rem 0; border: 1px solid var(--rule); padding: .8rem 1rem; }
+#quiz-form label { display: block; margin-block: .6rem; }
+#verdict-preview { display: block; max-width: 100%; height: auto; margin-block: 1rem; }
+#verdict-preview[hidden] { display: none; }
+.story-index { display: grid; gap: .55rem; }
+
+.clipboard-helper { position: fixed; top: 0; left: 0; opacity: 0; }
+
+
+.gift-bottle { position: relative; width: 76px; height: 145px; margin: 3rem 0 1rem; border-radius: 27px 27px 12px 12px; background: linear-gradient(90deg, #21302a, #496a55 40%, #182922 82%); border: 1px solid #749c7e; }
+.gift-bottle::before { content: ''; position: absolute; width: 26px; height: 36px; left: 24px; top: -32px; border-radius: 4px; background: #394b42; }
+.gift-bottle::after { content: ''; position: absolute; inset: 52px 7px 21px; border: 1px solid #f8d5b9; border-radius: 4px; background: #89365e; }
+.gift-bottle span { position: absolute; width: 23px; height: 18px; top: -42px; left: 26px; border-radius: 4px; background: #d3a47d; }
+.gift-opening .gift-bottle span { animation: gift-pop .7s ease-out both; }
+@keyframes gift-pop { to { transform: translate(35px, -38px) rotate(45deg); } }
+@media (prefers-reduced-motion: reduce) { .gift-opening .gift-bottle span { animation: none; } }
+
+
+#translation-editor-queue form { margin-block: 1rem; }
+#translation-editor-queue label { display: block; margin-top: .75rem; }
+#translation-editor-queue input, #translation-editor-queue select, #translation-editor-queue textarea { width: 100%; }

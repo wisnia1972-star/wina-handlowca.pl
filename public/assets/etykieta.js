@@ -1,3 +1,5 @@
+import {award, copy, pick, shareImage} from './zabawy-wspolne.js';
+
 const labelCanvas = document.querySelector('#label-canvas');
 const saveLabel = document.querySelector('#save-label');
 const labelFile = document.querySelector('#label-file');
@@ -10,9 +12,19 @@ const wineFields = [
   ['wine-strength', '14,5% czystego stresu', 42]
 ].map(([id, sample, limit]) => ({input: document.getElementById(id), sample, limit}));
 
-const paper = '#1d1732';
-const ink = '#f7f1ff';
-const copper = '#f86ab4';
+const themes = {
+  reserva: {paper:'#1d1732', ink:'#f7f1ff', copper:'#f86ab4', leaf:'#352452'},
+  mlode: {paper:'#152d27', ink:'#f1ffdf', copper:'#b4e470', leaf:'#285c41'},
+  jubileusz: {paper:'#352423', ink:'#fff6e2', copper:'#f7bf64', leaf:'#66413b'}
+};
+const theme = document.getElementById('label-theme');
+const format = document.getElementById('label-format');
+const stamp = document.getElementById('label-stamp');
+const sets = [
+  ['Reserva Targetowa', 'Koniec kwartału', 'Nuta prognozy i długie, niepewne wykończenie.', '14% optymizmu'],
+  ['Młode Wino', 'Pierwszy telefon', 'Świeży aromat nowego kontaktu i jeszcze żadnych załączników.', '8% odwagi'],
+  ['Rocznik Jubileuszowy', 'Piąty follow-up', 'Dojrzała cisza z wyczuwalną nutą „wróćmy do tego”.', '15% cierpliwości']
+];
 const serif = 'Inter, Biuro, sans-serif';
 const sans = 'Biuro, Arial, sans-serif';
 const labelSize = 1080;
@@ -31,7 +43,7 @@ function trackedText(ctx, text, center, y, spacing) {
   ctx.restore();
 }
 
-function grapeSeal(ctx) {
+function grapeSeal(ctx, {paper, ink, copper, leaf:leafColor}) {
   ctx.save();
   ctx.translate(540, 238);
   ctx.strokeStyle = copper;
@@ -47,7 +59,7 @@ function grapeSeal(ctx) {
   ctx.lineWidth = 2.6;
   ctx.stroke(new Path2D('M-6 -12 Q-6 -29 9 -46 Q13 -54 8 -56 M-3 -24 Q-16 -38 -29 -35 Q-40 -31 -34 -24 Q-30 -20 -26 -24'));
   const leaf = new Path2D('M0 -25 Q12 -49 34 -46 L29 -37 L36 -38 L28 -30 L32 -30 Q19 -20 0 -25 Z');
-  ctx.fillStyle = '#352452';
+  ctx.fillStyle = leafColor;
   ctx.fill(leaf);
   ctx.stroke(leaf);
   ctx.lineWidth = 1.1;
@@ -65,7 +77,8 @@ function grapeSeal(ctx) {
   ctx.restore();
 }
 
-function drawStationery() {
+function drawStationery(palette) {
+  const {paper, ink, copper} = palette;
   const base = document.createElement('canvas');
   base.width = base.height = labelSize;
   const ctx = base.getContext('2d');
@@ -100,7 +113,7 @@ function drawStationery() {
   ctx.textAlign = 'center';
   ctx.font = '600 22px ' + sans;
   trackedText(ctx, 'WINA HANDLOWCA', 540, 131, 7);
-  grapeSeal(ctx);
+  grapeSeal(ctx, palette);
   ctx.strokeStyle = copper;
   ctx.lineWidth = 1;
   ctx.stroke(new Path2D('M222 238 H444 M636 238 H858 M263 633 H521 M559 633 H817 M406 920 H674'));
@@ -165,10 +178,11 @@ function startLabel() {
     labelStatus.textContent = 'Ta przeglądarka nie obsługuje podglądu etykiety.';
     return;
   }
-  let stationery = drawStationery();
+  let stationery = drawStationery(themes[theme.value]);
   let version = 0;
   let readyImage;
   let fileUrl = '';
+  let readyBlob;
   let downloadPending = false;
 
   function clearFile() {
@@ -176,13 +190,24 @@ function startLabel() {
     labelFile.removeAttribute('href');
     if (fileUrl) URL.revokeObjectURL(fileUrl);
     fileUrl = '';
+    readyBlob = undefined;
+  }
+
+  function labelValues() {
+    return wineFields.map(({input, sample}) => input.value.trim() || sample);
   }
 
   function renderLabel() {
     const currentVersion = ++version;
     clearFile();
     labelStatus.textContent = '';
-    const [name, year, notes, strength] = wineFields.map(({input, sample}) => input.value.trim() || sample);
+    const [name, year, notes, strength] = labelValues();
+    const {paper, ink, copper} = themes[theme.value];
+    labelCanvas.height = format.value === 'portrait' ? 1350 : 1080;
+    ctx.fillStyle = paper;
+    ctx.fillRect(0, 0, labelCanvas.width, labelCanvas.height);
+    ctx.save();
+    ctx.translate(0, (labelCanvas.height - 1080) / 2);
     ctx.drawImage(stationery, 0, 0);
     ctx.textAlign = 'center';
     ctx.fillStyle = copper;
@@ -191,10 +216,20 @@ function startLabel() {
     drawFitted(ctx, name, {y:393, height:213, width:823, startSize:88, family:serif});
     drawFitted(ctx, notes, {y:699, height:120, width:800, startSize:35, family:serif, style:'italic'});
     drawFitted(ctx, strength, {y:837, height:65, width:775, startSize:32, family:sans});
-    labelCanvas.setAttribute('aria-label', [name, year, notes, strength, 'winahandlowca.pl'].map(part => part.replace(/[.!?]+$/, '')).join('. '));
+    if (stamp.value) {
+      ctx.fillStyle = copper;
+      ctx.font = 'bold 24px ' + sans;
+      ctx.textBaseline = 'middle';
+      ctx.fillText(stamp.value, 540, 303, 420);
+    }
+    ctx.restore();
+    labelCanvas.setAttribute('aria-label', [name, year, notes, strength, stamp.value, 'winahandlowca.pl'].filter(Boolean).map(part => part.replace(/[.!?]+$/, '')).join('. '));
     // Utworzenie obrazu przed kliknięciem pozwala od razu przekazać pobranie do telefonu.
     readyImage = new Promise(resolve => labelCanvas.toBlob(blob => {
-      if (currentVersion === version && blob) fileUrl = URL.createObjectURL(blob);
+      if (currentVersion === version && blob) {
+        readyBlob = blob;
+        fileUrl = URL.createObjectURL(blob);
+      }
       resolve();
     }, 'image/png'));
   }
@@ -221,6 +256,7 @@ function startLabel() {
     labelFile.removeAttribute('download');
     labelFile.hidden = false;
     labelStatus.textContent = 'PNG gotowy. Możesz też otworzyć obraz i zapisać go ręcznie.';
+    award('label');
   }
 
   saveLabel.addEventListener('click', async event => {
@@ -244,13 +280,104 @@ function startLabel() {
       downloadPending = false;
     }
   });
+  function apply(values) {
+    values.forEach((value, index) => {
+      wineFields[index].input.value = value.slice(0, wineFields[index].limit);
+    });
+    renderLabel();
+  }
+
+  theme.addEventListener('change', () => {
+    stationery = drawStationery(themes[theme.value]);
+    renderLabel();
+  });
+  format.addEventListener('change', renderLabel);
+  stamp.addEventListener('change', renderLabel);
+  document.getElementById('label-random').addEventListener('click', () => apply(pick(sets)));
+  document.getElementById('share-label').addEventListener('click', async () => {
+    const requested = version;
+    if (!readyBlob) await readyImage;
+    if (requested === version && readyBlob) {
+      award('label');
+      await shareImage(readyBlob, 'wina-handlowca-etykieta.png', labelStatus);
+    }
+  });
+
+  const shareField = document.getElementById('gift-link');
+  document.getElementById('label-gift').addEventListener('click', async () => {
+    const gift = {values:labelValues(), theme:theme.value, format:format.value, stamp:stamp.value};
+    const bytes = new TextEncoder().encode(JSON.stringify(gift));
+    const encoded = btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+    const url = new URL('/zabawy/', location.origin);
+    url.hash = 'butelka=' + encoded;
+    shareField.value = url.href;
+    shareField.hidden = false;
+    award('gift');
+    labelStatus.textContent = await copy(url.href) ? 'Link skopiowany.' : 'Skopiuj link z pola poniżej.';
+    shareField.focus();
+    shareField.select();
+  });
+
+  const giftSection = document.getElementById('butelka-dla-kolegi');
+  const giftControl = document.getElementById('gift-open');
+  const giftStatus = document.getElementById('gift-status');
+
+  function loadGift() {
+    if (!location.hash.startsWith('#butelka=')) return;
+    giftSection.hidden = false;
+    try {
+      const encoded = location.hash.slice('#butelka='.length);
+      if (!/^[a-zA-Z0-9_-]{1,2500}$/.test(encoded)) throw Error();
+      const bytes = Uint8Array.from(atob(encoded.replaceAll('-', '+').replaceAll('_', '/')), char => char.charCodeAt(0));
+      const gift = JSON.parse(new TextDecoder('utf-8', {fatal:true}).decode(bytes));
+      if (!gift || !Array.isArray(gift.values) || gift.values.length !== wineFields.length ||
+          !gift.values.every((value, index) => typeof value === 'string' && value.length <= wineFields[index].limit) ||
+          !Object.hasOwn(themes, gift.theme) || !['square','portrait'].includes(gift.format) ||
+          !Array.from(stamp.options).some(option => option.value === gift.stamp)) throw Error();
+      giftControl.disabled = false;
+      giftStatus.textContent = 'Ktoś zostawił Ci butelkę z własną etykietą.';
+      giftControl.onclick = () => {
+        giftControl.disabled = true;
+        giftStatus.textContent = 'Korek puszcza…';
+        giftSection.classList.add('gift-opening');
+        setTimeout(() => {
+          theme.value = gift.theme;
+          format.value = gift.format;
+          stamp.value = gift.stamp;
+          stationery = drawStationery(themes[theme.value]);
+          apply(gift.values);
+          award('gift');
+          giftStatus.textContent = 'Butelka otwarta. Zobacz etykietę.';
+          const heading = document.querySelector('#etykieta h2');
+          heading.tabIndex = -1;
+          heading.focus();
+          heading.scrollIntoView({block:'start'});
+          giftSection.classList.remove('gift-opening');
+        }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700);
+      };
+      giftSection.scrollIntoView({block:'start'});
+    } catch {
+      giftControl.disabled = true;
+      giftStatus.textContent = 'Ten link do butelki jest nieprawidłowy.';
+    }
+  }
+
+  const storyId = new URL(location.href).searchParams.get('historia');
+  if (storyId && /^[a-z0-9-]{1,80}$/.test(storyId) && !location.hash.startsWith('#butelka=')) {
+    fetch('/api/historie').then(response => response.json()).then(data => {
+      const story = data.stories.find(item => item.id === storyId);
+      if (story && wineFields.every(({input}) => !input.value)) apply([story.title, '', story.body, '']);
+    }).catch(() => { labelStatus.textContent = 'Nie udało się wczytać historii do etykiety.'; });
+  }
+  loadGift();
+  window.addEventListener('hashchange', loadGift);
   renderLabel();
   if (document.fonts) {
     Promise.allSettled([
       document.fonts.load('40px ' + serif), document.fonts.load('italic 40px ' + serif),
       document.fonts.load('400 22px ' + sans), document.fonts.load('600 22px ' + sans)
     ]).then(() => document.fonts.ready).then(() => {
-      stationery = drawStationery();
+      stationery = drawStationery(themes[theme.value]);
       renderLabel();
     });
   }

@@ -59,6 +59,146 @@
       "speaker": "Klient",
       "phrase": "Wrócimy do tematu po Nowym Roku.",
       "meaning": "Jeśli sam się przypomnisz, będziemy wspólnie ustalać, o jaki temat chodziło."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "To dla nas priorytet.",
+      "meaning": "Na razie ma pierwszeństwo przed dwoma tematami, które też są priorytetem."
+    },
+    {
+      "speaker": "Szef",
+      "phrase": "Czy to już w forecast?",
+      "meaning": "Właśnie usłyszałem o tym po raz pierwszy i chcę już wpisać przychód."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "Oferta wygląda interesująco.",
+      "meaning": "Otworzyliśmy PDF. Na tym etapie mogę to potwierdzić."
+    },
+    {
+      "speaker": "Szef",
+      "phrase": "Po prostu domknij temat.",
+      "meaning": "Właśnie skróciłem plan na trzy tygodnie do dwóch słów."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "Chcemy ograniczyć zakres.",
+      "meaning": "Chcemy te same funkcje w mniejszej tabeli kosztów."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "Potrzebujemy drugiej wersji wyceny.",
+      "meaning": "Pierwsza była dobra do rozmowy, druga ma być dobra do budżetu."
+    },
+    {
+      "speaker": "Szef",
+      "phrase": "Zróbmy jeszcze jeden follow-up.",
+      "meaning": "Pierwsze cztery wiadomości tworzą już dokumentację projektu."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "Ktoś od nas się odezwie.",
+      "meaning": "Ustaliliśmy nadawcę w liczbie pojedynczej. To postęp."
+    },
+    {
+      "speaker": "Szef",
+      "phrase": "Jakie są kolejne kroki?",
+      "meaning": "Potrzebuję jednego, który zmieści się w kolumnie CRM."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "Mamy własny wzór umowy.",
+      "meaning": "Dwie strony projektu spotkają się po drodze na stronie czterdziestej drugiej."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "Pozostały tylko formalności.",
+      "meaning": "Każda formalność ma osobny kalendarz i osobę na urlopie."
+    },
+    {
+      "speaker": "Szef",
+      "phrase": "Wpisz to ostrożnie.",
+      "meaning": "W prognozie ma wyglądać pewnie, kiedy ją pokażę dalej."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "Potrzebujemy elastyczności.",
+      "meaning": "Cena ma być konkretna, a nasze zamówienie orientacyjne."
+    },
+    {
+      "speaker": "Szef",
+      "phrase": "Co możemy zrobić dzisiaj?",
+      "meaning": "Sprawdź, czy trzy tygodnie milczenia da się nadrobić do siedemnastej."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "Szukamy partnera na lata.",
+      "meaning": "Na początek porównamy koszt pierwszych trzydziestu dni."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "Bylibyśmy gotowi na pilotaż.",
+      "meaning": "Chętnie sprawdzimy, jak działa projekt przed rozmową o tym, kto za niego zapłaci."
+    },
+    {
+      "speaker": "Szef",
+      "phrase": "Pokaż, co jest na końcu lejka.",
+      "meaning": "Zobaczmy, które szanse są tam dłużej niż my w firmie."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "Odezwę się w przyszłym tygodniu.",
+      "meaning": "Mój kalendarz ma dla nas zaskakująco pojemną kategorię „później”."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "Zróbmy to etapami.",
+      "meaning": "Na pierwszy etap przewidzieliśmy dokładnie pierwszą fakturę."
+    },
+    {
+      "speaker": "Szef",
+      "phrase": "Wystarczy krótki status.",
+      "meaning": "Jedno zdanie na mailu. Pół godziny pytań na spotkaniu."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "Nie zmieniamy wymagań.",
+      "meaning": "Precyzujemy je po raz piąty, tym razem w nowym kierunku."
+    },
+    {
+      "speaker": "Szef",
+      "phrase": "Zaangażujmy osobę decyzyjną.",
+      "meaning": "Proponuję wreszcie sprawdzić, kto widział prezentację."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "To wymaga wewnętrznego uzgodnienia.",
+      "meaning": "W prezentacji są dwa slajdy. U nas będą trzy spotkania."
+    },
+    {
+      "speaker": "Szef",
+      "phrase": "Ten kwartał jest jeszcze do uratowania.",
+      "meaning": "Zostały wtorek, środa i bardzo optymistyczny czwartek."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "Cena jest tylko jednym z kryteriów.",
+      "meaning": "W arkuszu ma własny kolor i trzy osobne kolumny."
+    },
+    {
+      "speaker": "Szef",
+      "phrase": "Zwiększmy aktywność.",
+      "meaning": "W arkuszu potrzebuję liczby, która rośnie między spotkaniami."
+    },
+    {
+      "speaker": "Klient",
+      "phrase": "Weźmiemy to pod uwagę.",
+      "meaning": "Dokument uzyskał adres w folderze „Do rozważenia”."
+    },
+    {
+      "speaker": "Szef",
+      "phrase": "Zamknijmy zaległe szanse.",
+      "meaning": "Zanim obejrzymy nową prognozę, odkurzmy poprzednią."
     }
   ],
   "excuses": [
@@ -78,5 +218,176 @@
     "Werdykt jednogłośny. Byłeś jedynym kandydatem na sali.",
     "Tym razem naprawdę pachniało budżetem. Przeszło.",
     "Możesz się odwołać. Odwołania przyjmuje dział sprzedaży."
-  ]
+  ],
+  "quiz": [
+    [
+      "Muszę pokazać to u nas.",
+      [
+        "Zgoda właśnie przyszła.",
+        "Trzeba jeszcze porozmawiać z innymi osobami.",
+        "Wysyłamy fakturę."
+      ],
+      1
+    ],
+    [
+      "Budżet jest elastyczny.",
+      [
+        "Potrwa rozmowa o kwocie.",
+        "Kwota podwaja się.",
+        "Budżet jest w kopercie."
+      ],
+      0
+    ],
+    [
+      "Wracamy po urlopach.",
+      [
+        "Umowa już jest podpisana.",
+        "Termin jest na dziś.",
+        "Decyzja poczeka, aż właściwe osoby wrócą."
+      ],
+      2
+    ],
+    [
+      "Podeślijcie coś do poczytania.",
+      [
+        "Materiały przydadzą się do dalszej rozmowy.",
+        "Oferta została rozliczona.",
+        "Klient zamawia szkolenie."
+      ],
+      0
+    ],
+    [
+      "Mamy jeszcze jedną drobną uwagę.",
+      [
+        "Załącznik można już usunąć.",
+        "Warto ustalić zakres poprawek.",
+        "Podpis jest pod umową."
+      ],
+      1
+    ],
+    [
+      "Potrzebujemy drugiej wersji wyceny.",
+      [
+        "Proszą o nowy kalendarz.",
+        "Zobowiązali się do kupna.",
+        "Chcą porównać zakres lub koszt."
+      ],
+      2
+    ],
+    [
+      "Cena jest tylko jednym z kryteriów.",
+      [
+        "Warto zapytać o pozostałe kryteria.",
+        "Koszt nie ma znaczenia.",
+        "Proszą o podwyżkę."
+      ],
+      0
+    ],
+    [
+      "Zróbmy to etapami.",
+      [
+        "Projekt już się skończył.",
+        "Trzeba uzgodnić pierwszy etap.",
+        "Można pominąć zakres."
+      ],
+      1
+    ],
+    [
+      "To u nas działa trochę inaczej.",
+      [
+        "Proces jest już na diagramie.",
+        "Portal wyświetla błąd.",
+        "Warto zobaczyć, jak wygląda ich proces."
+      ],
+      2
+    ],
+    [
+      "Chcemy ograniczyć zakres.",
+      [
+        "Trzeba uzgodnić, co wypadnie.",
+        "Dodajemy więcej funkcji.",
+        "Rozmowa zmienia się w prezentację."
+      ],
+      0
+    ]
+  ],
+  "reports": {
+    "target": {
+      "subject": "Status realizacji targetu",
+      "causes": [
+        "Część przychodu nie zmieściła się w tym okresie.",
+        "Dwie szanse wyhamowały po spotkaniach budżetowych."
+      ]
+    },
+    "podpis": {
+      "subject": "Aktualizacja terminu podpisu",
+      "causes": [
+        "Obieg umowy wymaga jeszcze jednej akceptacji.",
+        "Klient przesunął termin spotkania decyzyjnego."
+      ]
+    },
+    "rabat": {
+      "subject": "Aktualizacja warunków cenowych",
+      "causes": [
+        "Marża spadła po ostatniej rundzie rozmów.",
+        "Rabat pojawił się wcześniej niż końcowy zakres."
+      ]
+    },
+    "lejek": {
+      "subject": "Plan odbudowy lejka",
+      "causes": [
+        "Ostatni przegląd usunął szanse bez kolejnego kroku.",
+        "Nowe rozmowy nie zastąpiły przesuniętych tematów."
+      ]
+    }
+  },
+  "tones": {
+    "soft": {
+      "phrases": [
+        "Zależy mi na realistycznym obrazie sytuacji.",
+        "Zaktualizowałem założenia po rozmowach."
+      ],
+      "actions": [
+        "Jutro przedstawię dwa konkretne kolejne kroki.",
+        "Do piątku potwierdzę stan najważniejszych szans."
+      ]
+    },
+    "corpo": {
+      "phrases": [
+        "Zaktualizowałem punkt odniesienia do kolejnego przeglądu.",
+        "Przeprowadzam korektę priorytetów w portfelu szans."
+      ],
+      "actions": [
+        "Na kolejnym statusie pokażę właścicieli i terminy działań.",
+        "Do piątku domknę przegląd punktów decyzyjnych."
+      ]
+    },
+    "bold": {
+      "phrases": [
+        "CRM jest pełen nadziei. Księgowość nadal czeka na liczby.",
+        "Prognoza przeżyła spotkanie. Przychód poprosił o nowy termin."
+      ],
+      "actions": [
+        "Jutro pokażę plan ratunkowy z datami i bez wróżenia.",
+        "Do piątku wrócę z listą rzeczy, które klient potwierdził na głos."
+      ]
+    }
+  },
+  "court": {
+    "twists": [
+      "Sąd dopuścił jako dowód trzy identyczne arkusze.",
+      "Klient wniósł o odroczenie posiedzenia do przyszłego kwartału.",
+      "CRM podał wysokość szansy, ale odmówił podania źródła."
+    ],
+    "grounds": [
+      "Sąd nie dał wiary, że klient był bardzo zainteresowany.",
+      "W prognozie odnotowano datę. W aktach zabrakło podpisu.",
+      "Z rozliczenia wynika, że rabat zaakceptowano przed negocjacjami."
+    ],
+    "penalties": [
+      "Kara: jedna kawa i aktualizacja CRM.",
+      "Kara: dopisać do każdej szansy jeden prawdziwy kolejny krok.",
+      "Kara: wysłać jeden follow-up z konkretnym terminem."
+    ]
+  }
 }

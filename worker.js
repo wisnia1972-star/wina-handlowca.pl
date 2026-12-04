@@ -1,10 +1,12 @@
 import {catalogue, submission, votes} from './functions-lib/historie-api.js';
 import {editorial} from './functions-lib/redakcja.js';
+import {editTranslations, translations} from './functions-lib/tlumaczenia.js';
 import {storyPage} from './functions-lib/strony.js';
 import {json} from './functions-lib/http.js';
 import {markRobots, renderStoryLinks, robots, sitemap} from './functions-lib/seo.js';
 
 const routes = new Map([
+  ['/api/tlumaczenia', {GET:translations, POST:translations}],
   ['/api/historie', {GET:catalogue}],
   ['/api/glosy', {GET:votes, POST:votes}],
   ['/api/zgloszenie', {POST:submission}]
@@ -18,6 +20,7 @@ export default {
   async scheduled(_event, env) {
     await env.STORIES.batch([
       env.STORIES.prepare("DELETE FROM stories WHERE status='pending' AND submitted_at < strftime('%Y-%m-%dT%H:%M:%fZ','now','-90 days')"),
+      env.STORIES.prepare("DELETE FROM translations WHERE status='pending' AND submitted_at < strftime('%Y-%m-%dT%H:%M:%fZ','now','-90 days')"),
       env.STORIES.prepare("DELETE FROM request_limits WHERE expires <= unixepoch()")
     ]);
   }
@@ -33,6 +36,7 @@ async function serve(request, env, pathname) {
       return await sitemap(env.STORIES);
     }
     if (pathname === '/redakcja' || pathname === '/redakcja/') return await editorial(context, true);
+    if (pathname === '/redakcja/tlumaczenia') return await editTranslations(context);
     if (pathname === '/redakcja/api' || pathname === '/api/redakcja') return await editorial(context, false);
     const route = routes.get(pathname);
     if (route || story) {

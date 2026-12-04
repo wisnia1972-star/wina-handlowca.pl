@@ -35,7 +35,7 @@ export async function storyPage({env}, id) {
     <h1>${title}</h1>${attribution ? `<p class="meta">${attribution}</p>` : ''}
     <p id="shared-story-text">${escape(story.body)}</p>
     <div data-reaction="${escape(story.id)}"></div>
-    <p><button class="button wine" id="story-png" type="button">Pobierz PNG</button></p>
+    <p><button class="button wine" id="story-png" type="button">Pobierz PNG</button> <a class="button ghost" href="/zabawy/?historia=${encodeURIComponent(story.id)}#etykieta">Zrób etykietę z tej historii</a></p>
     <p><a href="/zglos-naruszenie/?historia=${escape(story.id)}">Zgłoś wpis</a></p>
     </article><script type="module" src="/assets/historia.js"></script>`, `
     <meta name="description" content="${description}">
