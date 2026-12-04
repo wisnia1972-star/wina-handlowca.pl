@@ -1,4 +1,5 @@
 import {published} from './historie.js';
+import {siteOrigin} from './seo.js';
 
 export const escape = value => String(value).replace(/[&<>"']/g, char => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
@@ -21,12 +22,12 @@ export function html(title, content, metadata = '', status = 200) {
     }});
 }
 
-export async function storyPage({env, request}, id) {
+export async function storyPage({env}, id) {
   const story = await published(env.STORIES, id);
   if (!story) return html('Historia niedostępna', '<h1>Historia niedostępna</h1>', '', 404);
   const title = escape(story.title);
   const description = escape(story.body.length > 220 ? story.body.slice(0, 217) + '…' : story.body);
-  const origin = new URL(request.url).origin;
+  const origin = siteOrigin;
   const url = escape(origin + '/historia/' + story.id + '/');
   const date = story.date ? `<time datetime="${escape(story.date)}">${new Intl.DateTimeFormat('pl-PL', {timeZone:'Europe/Warsaw', dateStyle:'long'}).format(new Date(story.date))}</time>` : '';
   const attribution = [story.author ? escape(story.author) : '', date].filter(Boolean).join(' · ');
@@ -41,6 +42,7 @@ export async function storyPage({env, request}, id) {
     <link rel="canonical" href="${url}">
     <meta property="og:url" content="${url}">
     <meta property="og:type" content="article">
+    <meta property="og:locale" content="pl_PL">
     <meta property="og:title" content="${title}">
     <meta property="og:description" content="${description}">
     <meta property="og:image" content="${escape(origin)}/assets/karta-udostepniania.png">
