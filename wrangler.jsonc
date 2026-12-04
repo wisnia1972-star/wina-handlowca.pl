@@ -18,7 +18,19 @@
       "/api/*",
       "/historia/*",
       "/redakcja",
-      "/redakcja/*"
+      "/redakcja/*",
+      "/",
+      "/index.html",
+      "/zabawy",
+      "/zabawy/*",
+      "/regulamin",
+      "/regulamin/*",
+      "/prywatnosc",
+      "/prywatnosc/*",
+      "/zglos-naruszenie",
+      "/zglos-naruszenie/*",
+      "/robots.txt",
+      "/sitemap.xml"
     ]
   },
   "triggers": {
