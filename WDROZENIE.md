@@ -1,5 +1,10 @@
 # Wina Handlowca — od pliku ZIP do działającej strony
 
+Bieżąca konfiguracja historii, moderacji i migracji głosów w Workers
+jest opisana w [instrukcji etapu 2](ETAP-2.md). Sekcje poniżej dokumentują
+także wcześniejszą wersję, w której katalog był plikiem publicznym,
+głosy zapisywał KV, a zgłoszenia trafiały do Formspree.
+
 > Obecna domena korzysta z Workera `wina-handlowca-pl`. Plik
 > `wrangler.jsonc` udostępnia katalog `public`, a `worker.js` przekazuje
 > żądania API do tych samych funkcji, których używa Pages. Instrukcja Pages

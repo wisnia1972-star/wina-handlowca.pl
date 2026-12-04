@@ -122,8 +122,7 @@ export function startBottle(stories, reportUrl) {
 
   async function shareStory() {
     const shared = story;
-    const url = new URL('/', location.origin);
-    url.hash = 'historia-' + shared.id;
+    const url = new URL('/historia/' + shared.id + '/', location.origin);
     const href = url.href;
     clearShare();
 

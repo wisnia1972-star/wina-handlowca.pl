@@ -74,6 +74,10 @@
 </div>
 </section>
 
+<section class="section wrap" id="featured" hidden>
+<h2>Wina tygodnia</h2>
+<div id="featured-story"></div>
+</section>
 <section class="section cellar" id="piwniczka">
 <div class="wrap">
 <div class="cellar-intro">
@@ -87,10 +91,15 @@
 </div>
 </div>
 <h3 class="choose-title">Który szczep smakuje jak Twój tydzień?</h3>
-<p class="choose-desc">Wybierz poniżej. A gdy trafisz na historię, którą znasz aż za dobrze, kliknij „Dolewam!”.</p>
+<p class="choose-desc">Wybierz szczep i sposób czytania.</p>
 <div id="szczepy" role="group" aria-label="Wybierz szczep">
 </div>
-<div id="selection">
+<div id="story-order" role="group" aria-label="Sposób czytania">
+<button class="grape" type="button" data-order="newest" aria-pressed="true" aria-controls="stories">Najnowsze</button>
+<button class="grape" type="button" data-order="best" aria-pressed="false" aria-controls="stories">Najlepsze</button>
+<button class="grape" type="button" data-order="random" aria-pressed="false" aria-controls="stories">Losowa</button>
+</div>
+<div id="selection" hidden>
 <h3 id="grape-name"></h3>
 <p id="grape-note"></p>
 </div>
@@ -109,6 +118,10 @@
 <form id="submit-story" method="post" action="/api/zgloszenie">
 <label for="submit-grape">Szczep</label>
 <select id="submit-grape" name="category" required><option value="">Wybierz szczep</option></select>
+<label for="submit-title">Tytuł</label>
+<input id="submit-title" name="title" maxlength="120" required>
+<label for="submit-author">Pseudonim (opcjonalnie)</label>
+<input id="submit-author" name="author" maxlength="40">
 <label for="story-text">Twoja historia</label>
 <p class="field-help" id="anon-warning">Zero nazwisk, nazw firm i danych pozwalających zidentyfikować klienta lub pracodawcę. Tylko czysta esencja absurdalnych sytuacji.</p>
 <textarea id="story-text" name="story" rows="5" required minlength="15" maxlength="1600" aria-describedby="anon-warning" placeholder="Miał być tylko jeden drobny rabat…"></textarea>
